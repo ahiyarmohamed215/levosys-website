@@ -1,105 +1,296 @@
 .card {
   display: flex;
   flex-direction: column;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   overflow: hidden;
   background-color: var(--color-surface-card);
   border: 1px solid var(--color-border-light);
-  box-shadow: var(--shadow-sm);
   block-size: 100%;
+  transition: border-color var(--duration-base) var(--ease-standard);
 }
 
-.portraitArea {
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      border-color var(--duration-base) var(--ease-standard),
+      translate var(--duration-base) var(--ease-out-expo);
+  }
+
+  .card:hover {
+    translate: 0 -3px;
+    border-color: var(--card-border-hover, var(--color-brand-primary));
+  }
+}
+
+.toneCerulean {
+  --card-border-hover: #2676b5;
+  --pill-fg: #154d7a;
+  --dot-color: #2676b5;
+}
+
+.toneTeal {
+  --card-border-hover: #0f766e;
+  --pill-fg: #115e59;
+  --dot-color: #0f766e;
+}
+
+.toneIndigo {
+  --card-border-hover: #3f4fd6;
+  --pill-fg: #312e81;
+  --dot-color: #3f4fd6;
+}
+
+/* Architectural typographic header (zero photos, zero generic grey avatars) */
+.emblemBand {
   position: relative;
-  aspect-ratio: 4 / 3.4;
+  min-block-size: 10.75rem;
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: #f8fbff;
+}
+
+.ceruleanBand {
+  background: radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.36), transparent 58%),
+    linear-gradient(140deg, #06142f 0%, #103463 58%, #2676b5 100%);
+}
+
+.tealBand {
+  background: radial-gradient(circle at 86% 20%, rgba(45, 212, 191, 0.34), transparent 58%),
+    linear-gradient(140deg, #061829 0%, #0d4050 58%, #0f766e 100%);
+}
+
+.indigoBand {
+  background: radial-gradient(circle at 86% 20%, rgba(129, 140, 248, 0.38), transparent 58%),
+    linear-gradient(140deg, #081233 0%, #1d2a6d 58%, #3f4fd6 100%);
+}
+
+.patternSvg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0.56;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.card:hover .patternSvg {
+  opacity: 0.9;
+}
+
+.baseLine {
+  opacity: 0.28;
+}
+
+.runLine {
+  stroke-linecap: round;
+  stroke-dasharray: 28 72;
+  stroke-dashoffset: 100;
+  opacity: 0.9;
+}
+
+.runLineRev {
+  stroke-linecap: round;
+  stroke-dasharray: 24 76;
+  stroke-dashoffset: 0;
+  opacity: 0.85;
+}
+
+.slashLine {
+  position: absolute;
+  inset-inline: -18%;
+  inset-block-end: 18%;
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, rgba(254, 254, 254, 0.24), transparent);
+  transform: rotate(-14deg);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.slashLine::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -35%;
+  inline-size: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.92),
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .runLine {
+    animation: team-line-run var(--line-dur, 4s) linear infinite;
+    animation-delay: var(--line-delay, 0s);
+  }
+
+  .runLineRev {
+    animation: team-line-run-rev var(--line-dur, 4.6s) linear infinite;
+    animation-delay: var(--line-delay, 0s);
+  }
+
+  .slashLine::after {
+    animation: team-slash-run 4.8s var(--ease-out-expo) infinite;
+    animation-delay: var(--slash-delay, 0s);
+  }
+
+  .iconCircle {
+    transition:
+      scale var(--duration-base) var(--ease-out-expo),
+      rotate var(--duration-base) var(--ease-out-expo);
+  }
+
+  .card:hover .iconCircle {
+    scale: 1.09;
+    rotate: -6deg;
+  }
+
+  @keyframes team-line-run {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes team-line-run-rev {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: 100;
+    }
+  }
+
+  @keyframes team-slash-run {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    20%,
+    70% {
+      opacity: 0.92;
+    }
+    100% {
+      transform: translateX(400%);
+      opacity: 0;
+    }
+  }
+}
+
+.bandTop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tagPill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(6, 20, 47, 0.45);
+  border: 1px solid rgba(254, 254, 254, 0.24);
+  color: #e9f3fb;
+}
+
+.iconCircle {
+  inline-size: 2.65rem;
+  block-size: 2.65rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   display: grid;
   place-items: center;
-  overflow: hidden;
+  color: #ffffff;
+  flex-shrink: 0;
 }
 
-.cerulean {
-  background: linear-gradient(145deg, #eaf2f9 0%, #d4e6f6 100%);
-  --slot-accent: #2676b5;
-}
-
-.teal {
-  background: linear-gradient(145deg, #e7f6f4 0%, #cdece8 100%);
-  --slot-accent: #0f766e;
-}
-
-.indigo {
-  background: linear-gradient(145deg, #eceffd 0%, #d6dcfa 100%);
-  --slot-accent: #3f4fd6;
+.bigNumeral {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.94);
+  font-variant-numeric: tabular-nums;
 }
 
 .portraitImg {
+  position: absolute;
+  inset: 0;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
 }
 
-.avatarBadge {
-  inline-size: 5rem;
-  block-size: 5rem;
-  border-radius: 50%;
-  background-color: var(--color-surface-white);
-  border: 2px solid var(--slot-accent, var(--color-brand-primary));
-  color: var(--slot-accent, var(--color-brand-primary));
-  display: grid;
-  place-items: center;
-  box-shadow: var(--shadow-sm);
-}
-
-.slotNumber {
-  position: absolute;
-  inset-block-start: 0.9rem;
-  inset-inline-start: 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  padding: 0.24rem 0.6rem;
-  border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.88);
-  color: var(--color-navy-900);
-  border: 1px solid var(--color-border-light);
-}
-
 .body {
-  padding: clamp(1.25rem, 2.4vw, 1.65rem);
+  padding: clamp(1.35rem, 2.5vw, 1.75rem);
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.8rem;
   flex: 1 0 auto;
 }
 
-.name {
-  font-size: 1.2rem;
+.roleLabel {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pill-fg, var(--color-brand-deep));
+}
+
+.title {
+  font-size: 1.24rem;
+  line-height: var(--leading-snug);
   color: var(--color-ink-primary);
 }
 
-.role {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-brand-deep);
-}
-
-.pendingRole {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-ink-muted);
-}
-
-.bio {
+.statement {
   font-size: 0.94rem;
   line-height: var(--leading-normal);
   color: var(--color-ink-secondary);
+}
+
+.points {
+  list-style: none;
+  margin-block-start: auto;
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid var(--color-border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: var(--color-ink-secondary);
+}
+
+.pointIcon {
+  color: var(--dot-color, var(--color-brand-primary));
+  flex-shrink: 0;
+  margin-block-start: 0.16rem;
 }
 
 .profileLink {

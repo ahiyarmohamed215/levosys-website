@@ -22,13 +22,11 @@ Track every pending asset, approval, and verification item below before publishi
 
 ---
 
-## 3. Team Profiles (3 Confirmed Slots)
+## 3. Team Section (3 Confirmed People — Intentionally Photo-Free / Name-Free)
 
-Edit `src/data/team.js`, add approved portraits into `src/assets/team/`, and set `isPublished: true` for each approved member. **Do not launch with fictional names or stock photos.**
+Per owner direction, the three-person team is presented through three shared collective focus cards (`01` Strategy & Business Discovery, `02` Architecture & Engineering, `03` Experience & Delivery) with **no personal names or portraits**.
 
-- [ ] **Team Member 01:** Name, role/title, short bio, approved portrait + `alt` text, optional professional link.
-- [ ] **Team Member 02:** Name, role/title, short bio, approved portrait + `alt` text, optional professional link.
-- [ ] **Team Member 03:** Name, role/title, short bio, approved portrait + `alt` text, optional professional link.
+- [ ] *(Optional future update)* If team members later choose to display individual profiles, edit `src/data/team.js`, add approved portraits into `src/assets/team/`, and set `isPublished: true`. **Never publish fictional names or stock photos.**
 
 ---
 
@@ -66,5 +64,6 @@ Edit `src/data/projects.js` and place approved screenshots in `src/assets/projec
 - [ ] **Confirm active inbox:** Verify `levosys215@gmail.com` is monitored for incoming business enquiries.
 - [ ] **Confirm telephone & WhatsApp:** Verify `+94 78 605 5054` (`+94786055054` / `https://wa.me/94786055054`) accepts both voice calls and WhatsApp messages.
 - [ ] **Social links & office address (optional):** Currently none supplied and intentionally omitted. Supply only links/locations meant to be public.
-- [ ] **Enquiry form decision:** Decide whether direct Email / Phone / WhatsApp links are sufficient for launch, or approve a real email/form delivery provider (with spam protection and no secret keys in client JS).
+- [x] **WhatsApp enquiry form:** Quick validated brief added on `/contact` opening pre-filled messages directly via `https://wa.me/94786055054?text=...` (with copy & `mailto:` fallbacks, no backend or secret keys required).
+- [ ] *(Optional)* Decide later if you also want an automated server/API email form delivery provider.
 - [ ] **Hosting & HTTPS setup:** Confirm static hosting provider (Cloudflare Pages, Netlify, Vercel, or custom server), configure SPA fallback routing (`index.html`), and verify SSL/HTTPS before launch.

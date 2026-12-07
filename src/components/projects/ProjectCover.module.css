@@ -24,9 +24,9 @@
   object-fit: cover;
 }
 
-/* Colourful, brand-harmonised editorial gradients (never fake screenshots) */
+/* Colourful, brand-harmonised editorial gradients (zero fake screenshots, zero shadows) */
 .cerulean {
-  background: radial-gradient(circle at 82% 22%, rgba(56, 189, 248, 0.42), transparent 55%),
+  background: radial-gradient(circle at 82% 22%, rgba(56, 189, 248, 0.42), transparent 56%),
     linear-gradient(135deg, #06142f 0%, #143f70 55%, #2676b5 100%);
 }
 
@@ -41,12 +41,12 @@
 }
 
 .cyan {
-  background: radial-gradient(circle at 82% 22%, rgba(45, 212, 191, 0.38), transparent 55%),
+  background: radial-gradient(circle at 82% 22%, rgba(45, 212, 191, 0.4), transparent 55%),
     linear-gradient(135deg, #061b33 0%, #0d456b 54%, #0284c7 100%);
 }
 
 .teal {
-  background: radial-gradient(circle at 82% 22%, rgba(52, 211, 153, 0.36), transparent 55%),
+  background: radial-gradient(circle at 82% 22%, rgba(52, 211, 153, 0.38), transparent 55%),
     linear-gradient(135deg, #061a2c 0%, #0d4452 54%, #0f766e 100%);
 }
 
@@ -56,17 +56,233 @@
   inline-size: 100%;
   block-size: 100%;
   pointer-events: none;
-  opacity: 0.34;
+  opacity: 0.62;
+  transition: opacity var(--duration-base) var(--ease-standard);
 }
 
+.cover:hover .patternSvg {
+  opacity: 0.92;
+}
+
+.baseLine {
+  opacity: 0.28;
+}
+
+.runLine {
+  stroke-linecap: round;
+  stroke-dasharray: 28 72;
+  stroke-dashoffset: 100;
+  opacity: 0.92;
+}
+
+.runLineSlow {
+  stroke-linecap: round;
+  stroke-dasharray: 22 78;
+  stroke-dashoffset: 100;
+  opacity: 0.84;
+}
+
+.runLineReverse {
+  stroke-linecap: round;
+  stroke-dasharray: 26 74;
+  stroke-dashoffset: 0;
+  opacity: 0.88;
+}
+
+.orbitRing {
+  transform-box: view-box;
+  transform-origin: 315px 70px;
+}
+
+.pulseCell {
+  opacity: 0.16;
+}
+
+.pulseNode {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Signature ascending diagonal rail + streaking light runner */
 .diagonalSlash {
   position: absolute;
-  inset-inline: -15%;
-  inset-block-end: 20%;
+  inset-inline: -18%;
+  inset-block-end: 21%;
   block-size: 2px;
-  background: linear-gradient(90deg, transparent, rgba(254, 254, 254, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(254, 254, 254, 0.26), transparent);
   transform: rotate(-16deg);
+  overflow: hidden;
   pointer-events: none;
+}
+
+.diagonalSlash::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -35%;
+  inline-size: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.95) 55%,
+    transparent 100%
+  );
+}
+
+/* Continuous horizontal bottom edge data runner */
+.edgeRunner {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 100%
+  );
+  background-size: 55% 100%;
+  background-repeat: no-repeat;
+  background-position: -60% 0;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image {
+    transition: scale 520ms var(--ease-out-expo);
+  }
+
+  .cover:hover .image {
+    scale: 1.04;
+  }
+
+  .runLine {
+    animation: cover-line-run var(--line-dur, 3.6s) linear infinite;
+    animation-delay: var(--line-delay, 0s);
+  }
+
+  .runLineSlow {
+    animation: cover-line-run var(--line-dur, 5.2s) linear infinite;
+    animation-delay: var(--line-delay, 0s);
+  }
+
+  .runLineReverse {
+    animation: cover-line-run-rev var(--line-dur, 4.6s) linear infinite;
+    animation-delay: var(--line-delay, 0s);
+  }
+
+  .orbitRing {
+    animation: cover-orbit 18s linear infinite;
+  }
+
+  .pulseCell {
+    animation: cover-cell-pulse 3.4s ease-in-out infinite;
+    animation-delay: var(--cell-delay, 0s);
+  }
+
+  .pulseNode {
+    animation: cover-node-pulse 2.8s ease-in-out infinite;
+    animation-delay: var(--node-delay, 0s);
+  }
+
+  .diagonalSlash::after {
+    animation: cover-slash-streak 4.2s var(--ease-out-expo) infinite;
+    animation-delay: var(--slash-delay, 0s);
+  }
+
+  .edgeRunner {
+    animation: cover-edge-sweep 5.6s linear infinite;
+    animation-delay: var(--slash-delay, 0s);
+  }
+
+  .emblemIcon {
+    transition:
+      scale var(--duration-base) var(--ease-out-expo),
+      background-color var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard);
+  }
+
+  .cover:hover .emblemIcon {
+    scale: 1.08;
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  @keyframes cover-line-run {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes cover-line-run-rev {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: 100;
+    }
+  }
+
+  @keyframes cover-orbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes cover-cell-pulse {
+    0%,
+    100% {
+      opacity: 0.1;
+    }
+    50% {
+      opacity: 0.34;
+    }
+  }
+
+  @keyframes cover-node-pulse {
+    0%,
+    100% {
+      opacity: 0.5;
+      scale: 0.85;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.25;
+    }
+  }
+
+  @keyframes cover-slash-streak {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    18% {
+      opacity: 0.95;
+    }
+    70% {
+      opacity: 0.85;
+    }
+    100% {
+      transform: translateX(400%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes cover-edge-sweep {
+    from {
+      background-position: -80% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
 }
 
 .topBar {
@@ -83,11 +299,11 @@
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: rgba(248, 251, 255, 0.9);
+  color: rgba(248, 251, 255, 0.92);
   padding: 0.24rem 0.6rem;
   border-radius: var(--radius-pill);
   background-color: rgba(6, 20, 47, 0.46);
-  border: 1px solid rgba(254, 254, 254, 0.22);
+  border: 1px solid rgba(254, 254, 254, 0.24);
 }
 
 .categoryTag {
@@ -100,7 +316,7 @@
   padding: 0.24rem 0.65rem;
   border-radius: var(--radius-pill);
   background-color: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
 .centerEmblem {
@@ -145,7 +361,7 @@
   display: block;
   font-size: 0.8rem;
   font-weight: 500;
-  color: rgba(232, 242, 252, 0.88);
+  color: rgba(232, 242, 252, 0.9);
   margin-block-start: 0.15rem;
 }
 
@@ -155,5 +371,5 @@
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.05em;
-  color: rgba(224, 242, 254, 0.78);
+  color: rgba(224, 242, 254, 0.84);
 }

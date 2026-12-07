@@ -75,9 +75,6 @@ export function HeroFallback() {
             <stop offset="52%" stopColor="#38BDF8" stopOpacity="0.9" />
             <stop offset="100%" stopColor="#FBBF24" stopOpacity="0.8" />
           </linearGradient>
-          <filter id="hf-soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#020A1A" floodOpacity="0.52" />
-          </filter>
         </defs>
 
         {/* Ambient radial light */}
@@ -101,9 +98,10 @@ export function HeroFallback() {
           ry="66"
           transform="rotate(14 298 252)"
           stroke="#38BDF8"
-          strokeOpacity="0.2"
-          strokeWidth="1"
-          strokeDasharray="5 7"
+          strokeOpacity="0.32"
+          strokeWidth="1.2"
+          strokeDasharray="6 9"
+          className={styles.ringSpin}
         />
 
         {/* Grounded glass isometric base plinth */}
@@ -131,52 +129,73 @@ export function HeroFallback() {
         />
 
         {/* Extruded 3D prisms (echoing LS monogram & 6 confirmed service categories) */}
-        <g filter="url(#hf-soft-shadow)">
+        <g>
           {/* 1. Rear indigo prism */}
-          <path d="M108 176L124 166H168L152 176H108Z" fill="#C7D2FE" fillOpacity="0.85" />
-          <path d="M152 176L168 166V304L152 314V176Z" fill="url(#hf-indigo-s)" />
-          <rect x="108" y="176" width="44" height="138" rx="4" fill="url(#hf-indigo-f)" stroke="#C7D2FE" strokeOpacity="0.38" />
+          <g className={styles.prismFloat} style={{ '--f-dur': '5.1s', '--f-delay': '0s' }}>
+            <path d="M108 176L124 166H168L152 176H108Z" fill="#C7D2FE" fillOpacity="0.85" />
+            <path d="M152 176L168 166V304L152 314V176Z" fill="url(#hf-indigo-s)" />
+            <rect x="108" y="176" width="44" height="138" rx="4" fill="url(#hf-indigo-f)" stroke="#C7D2FE" strokeOpacity="0.38" />
+          </g>
 
           {/* 2. Tall left glacier-to-cerulean L-pillar */}
-          <path d="M170 118L192 104H248L226 118H170Z" fill="#F2F8FC" />
-          <path d="M226 118L248 104V306L226 320V118Z" fill="url(#hf-ice-s)" />
-          <rect x="170" y="118" width="56" height="202" rx="5" fill="url(#hf-ice-f)" stroke="#FFFFFF" strokeOpacity="0.52" />
+          <g className={styles.prismFloat} style={{ '--f-dur': '4.6s', '--f-delay': '-0.9s' }}>
+            <path d="M170 118L192 104H248L226 118H170Z" fill="#F2F8FC" />
+            <path d="M226 118L248 104V306L226 320V118Z" fill="url(#hf-ice-s)" />
+            <rect x="170" y="118" width="56" height="202" rx="5" fill="url(#hf-ice-f)" stroke="#FFFFFF" strokeOpacity="0.52" />
+          </g>
 
           {/* 3. Upper center sky-blue block */}
-          <path d="M254 102L276 88H352L330 102H254Z" fill="#BAE6FD" />
-          <path d="M330 102L352 88V200L330 214V102Z" fill="url(#hf-sky-s)" />
-          <rect x="254" y="102" width="76" height="112" rx="5" fill="url(#hf-sky-f)" stroke="#E0F2FE" strokeOpacity="0.45" />
+          <g className={styles.prismFloat} style={{ '--f-dur': '5.4s', '--f-delay': '-1.8s' }}>
+            <path d="M254 102L276 88H352L330 102H254Z" fill="#BAE6FD" />
+            <path d="M330 102L352 88V200L330 214V102Z" fill="url(#hf-sky-s)" />
+            <rect x="254" y="102" width="76" height="112" rx="5" fill="url(#hf-sky-f)" stroke="#E0F2FE" strokeOpacity="0.45" />
+          </g>
 
           {/* 4. Lower center operational teal prism */}
-          <path d="M258 236L280 222H348L326 236H258Z" fill="#99F6E4" />
-          <path d="M326 236L348 222V344L326 358V236Z" fill="url(#hf-teal-s)" />
-          <rect x="258" y="236" width="68" height="122" rx="5" fill="url(#hf-teal-f)" stroke="#CCFBF1" strokeOpacity="0.42" />
+          <g className={styles.prismFloat} style={{ '--f-dur': '4.9s', '--f-delay': '-2.5s' }}>
+            <path d="M258 236L280 222H348L326 236H258Z" fill="#99F6E4" />
+            <path d="M326 236L348 222V344L326 358V236Z" fill="url(#hf-teal-s)" />
+            <rect x="258" y="236" width="68" height="122" rx="5" fill="url(#hf-teal-f)" stroke="#CCFBF1" strokeOpacity="0.42" />
+          </g>
 
           {/* 5. Right cobalt S-pillar */}
-          <path d="M356 154L378 140H436L414 154H356Z" fill="#93C5FD" />
-          <path d="M414 154L436 140V336L414 350V154Z" fill="url(#hf-sky-s)" />
-          <rect x="356" y="154" width="58" height="196" rx="5" fill="url(#hf-sky-f)" stroke="#BAE6FD" strokeOpacity="0.48" />
+          <g className={styles.prismFloat} style={{ '--f-dur': '5.2s', '--f-delay': '-3.1s' }}>
+            <path d="M356 154L378 140H436L414 154H356Z" fill="#93C5FD" />
+            <path d="M414 154L436 140V336L414 350V154Z" fill="url(#hf-sky-s)" />
+            <rect x="356" y="154" width="58" height="196" rx="5" fill="url(#hf-sky-f)" stroke="#BAE6FD" strokeOpacity="0.48" />
+          </g>
 
           {/* 6. Warm amber accent module */}
-          <path d="M442 208L458 198H494L478 208H442Z" fill="#FDE68A" />
-          <path d="M478 208L494 198V296L478 306V208Z" fill="url(#hf-amber-s)" />
-          <rect x="442" y="208" width="36" height="98" rx="4" fill="url(#hf-amber-f)" stroke="#FEF3C7" strokeOpacity="0.52" />
+          <g className={styles.prismFloat} style={{ '--f-dur': '4.4s', '--f-delay': '-1.3s' }}>
+            <path d="M442 208L458 198H494L478 208H442Z" fill="#FDE68A" />
+            <path d="M478 208L494 198V296L478 306V208Z" fill="url(#hf-amber-s)" />
+            <rect x="442" y="208" width="36" height="98" rx="4" fill="url(#hf-amber-f)" stroke="#FEF3C7" strokeOpacity="0.52" />
+          </g>
         </g>
 
         {/* Grounded base horizontal tie-bar */}
         <path d="M168 354L190 340H434L412 354H168Z" fill="#81B3D8" fillOpacity="0.55" />
         <rect x="168" y="354" width="244" height="16" rx="4" fill="#1C588E" fillOpacity="0.9" stroke="#BAE6FD" strokeOpacity="0.32" />
 
-        {/* Companion glowing sky-to-amber vector line */}
+        {/* Companion glowing sky-to-amber vector line + running pulse */}
         <path
           d="M74 394L496 150"
           stroke="url(#hf-cyan-trail)"
+          strokeOpacity="0.45"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M74 394L496 150"
+          pathLength="100"
+          stroke="#FFFFFF"
           strokeWidth="3"
           strokeLinecap="round"
+          className={styles.trailRunner}
         />
 
         {/* Signature 3D-extruded ascending white wedge slash (LS logo homage) */}
-        <g filter="url(#hf-soft-shadow)">
+        <g className={styles.slashFloat}>
           <path
             d="M58 381L434 139C449 129 468 140 468 157C468 166 463 174 455 178L67 390C60 393 52 385 58 381Z"
             fill="url(#hf-slash-edge)"
@@ -188,11 +207,11 @@ export function HeroFallback() {
         </g>
 
         {/* Precision glowing system nodes */}
-        <circle cx="130" cy="314" r="5" fill="#38BDF8" />
-        <circle cx="198" cy="111" r="4.5" fill="#FFFFFF" />
-        <circle cx="386" cy="147" r="5" fill="#2DD4BF" />
-        <circle cx="496" cy="150" r="5" fill="#FBBF24" />
-        <circle cx="294" cy="95" r="4" fill="#818CF8" />
+        <circle cx="130" cy="314" r="5" fill="#38BDF8" className={styles.nodeTwinkle} style={{ '--n-delay': '0s' }} />
+        <circle cx="198" cy="111" r="4.5" fill="#FFFFFF" className={styles.nodeTwinkle} style={{ '--n-delay': '-0.7s' }} />
+        <circle cx="386" cy="147" r="5" fill="#2DD4BF" className={styles.nodeTwinkle} style={{ '--n-delay': '-1.4s' }} />
+        <circle cx="496" cy="150" r="5" fill="#FBBF24" className={styles.nodeTwinkle} style={{ '--n-delay': '-2.1s' }} />
+        <circle cx="294" cy="95" r="4" fill="#818CF8" className={styles.nodeTwinkle} style={{ '--n-delay': '-2.7s' }} />
       </svg>
     </div>
   );

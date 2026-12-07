@@ -1,12 +1,12 @@
 /**
- * Core brand identity, messaging, navigation, audience segments, and contact configuration.
- * Keep all factual values verified against owner approvals before production launch.
+ * Core brand identity, messaging, navigation, audience segments, storytelling,
+ * and contact configuration. Keep factual values aligned with owner approvals.
  */
 
 export const siteContent = {
   brand: {
     name: 'Levosys',
-    shortTag: 'Technology Solutions Partner',
+    shortTag: 'Intelligence. Innovation. Digital Growth.',
     coreMessage:
       'We help businesses grow and operate smarter, faster and better through technology.',
     heroHeadline: 'Practical technology for growing businesses.',
@@ -70,40 +70,114 @@ export const siteContent = {
   ],
 
   about: {
-    eyebrow: 'About Levosys',
-    headline: 'A practical technology partner focused on real business problems.',
-    lead: 'We help businesses grow and operate smarter, faster and better through technology.',
+    eyebrow: 'Our Story',
+    headline: 'We saw capable businesses held back by manual work and outdated systems.',
+    lead: 'Levosys started with a simple observation: too many businesses struggle with everyday operations when clearer, modern, adaptable technology can bridge the gap.',
+    storyIntro:
+      'We help businesses grow and operate smarter, faster and better through technology.',
     paragraphs: [
-      'Levosys creates websites, business management software, and custom digital products tailored to how each client actually works. Rather than treating every business the same or offering only one narrow product, we start by understanding the workflow, bottleneck, or growth goal in front of you.',
-      'Whether a sole trader needs a credible online presence or an importer needs structured operational software, our focus stays grounded in clarity, usability, and dependable execution.',
+      'Across retail counters, distribution warehouses, growing SMEs, and independent businesses, we saw hardworking owners spending valuable energy stitching together manual processes—or battling old, rigid software that everyone had simply accepted as "just the way things work."',
+      'Levosys exists to offer a better path: practical, scalable, and changeable digital solutions built to close the gaps in existing tools, remove everyday operational friction, and adapt cleanly as a business grows.',
+    ],
+    storyChapters: [
+      {
+        chapter: 'Chapter 01',
+        label: 'What We Saw',
+        title: 'Strong businesses slowed down by everyday friction.',
+        accent: 'amber',
+        pullQuote:
+          'Hardworking teams were solving today’s business demands using scattered notes, manual handoffs, and disconnected spreadsheets.',
+        body: [
+          'When we looked closely at how businesses operated day to day, the challenge was rarely a lack of ambition or effort. Owners knew their customers and understood their trade—yet routine work like tracking sales, checking records, coordinating orders, or keeping a trustworthy online presence demanded far too much manual follow-up.',
+          'Meanwhile, clear technological ways to organise and speed up those exact workflows already existed. Businesses simply lacked a practical technology partner who would listen first and build around their reality.',
+        ],
+      },
+      {
+        chapter: 'Chapter 02',
+        label: 'The Legacy Gap',
+        title: 'Old, rigid technologies left real gaps behind.',
+        accent: 'coral',
+        pullQuote:
+          'Using outdated software often meant bending your team around the system instead of having the system support your team.',
+        body: [
+          'Even where businesses had already invested in software, many were still running older, one-size-fits-all systems that felt slow, cluttered, and difficult to adjust. Simple workflow changes turned into painful workarounds.',
+          'Those systems left awkward gaps between how staff actually worked and what the software allowed—pushing teams right back to extra spreadsheets, phone calls, and double entry just to finish a normal day.',
+        ],
+      },
+      {
+        chapter: 'Chapter 03',
+        label: 'Why We Built Levosys',
+        title: 'Scalable, adaptable systems built for how business evolves.',
+        accent: 'teal',
+        pullQuote:
+          'Business needs never stand still—so the technology running your business should be built to grow and change with you.',
+        body: [
+          'We came together at Levosys to close those technology gaps properly. Instead of patching over outdated habits or selling generic one-off templates, we design modern systems that are clean to use, fast to operate, scalable as volume increases, and flexible enough to adjust when requirements change.',
+          'Whether a client needs a credible website that inspires customer confidence or a dedicated ERP, POS, mobile, desktop, or custom application, every piece is shaped to serve the people operating it every day.',
+        ],
+      },
+      {
+        chapter: 'Chapter 04',
+        label: 'How We Solve It',
+        title: 'Listening closely, closing the gaps, and keeping things clear.',
+        accent: 'cerulean',
+        pullQuote:
+          'We start inside your real workflow, strip away unnecessary complexity, and build technology your team can actually rely on.',
+        body: [
+          'Every project starts with a conversation—not a rigid package. We map how your operation runs right now, identify where existing tools or manual steps slow people down, and define a focused, practical solution.',
+          'Because we work as a tight three-person team, there is no translation gap between the people hearing your problem and the people designing, building, and refining your solution. The result is straightforward, maintainable software made for faster, calmer daily operations.',
+        ],
+      },
+    ],
+    contrastComparison: [
+      {
+        topic: 'How systems fit your workflow',
+        legacy: 'Rigid, outdated tools that force staff into awkward manual workarounds and double entry.',
+        levosys: 'Practical, tailored software shaped around how your team and customers actually operate.',
+      },
+      {
+        topic: 'When your business grows or shifts',
+        legacy: 'Hard-to-change legacy setups that break down or feel stuck as requirements evolve.',
+        levosys: 'Scalable, changeable architecture designed so features and structure can adapt over time.',
+      },
+      {
+        topic: 'Gaps between tools & processes',
+        legacy: 'Disconnected records spread across paper, chats, spreadsheets, and ageing software.',
+        levosys: 'Cohesive digital workflows—from public websites to ERP, POS, mobile, and desktop apps.',
+      },
+      {
+        topic: 'Everyday speed & usability',
+        legacy: 'Cluttered, slow interfaces that take extra effort to learn and slow down daily tasks.',
+        levosys: 'Clear, modern, focused interfaces built to keep everyday operations simple and fast.',
+      },
     ],
     principles: [
       {
         index: '01',
-        title: 'Problem first, software second',
+        title: 'Start with the real bottleneck',
         description:
-          'Every engagement begins with listening to your operational realities and customer needs before recommending a website, application, or system.',
+          'We take time to understand the day-to-day operational struggle and where existing tools leave gaps before recommending software.',
         accent: 'cerulean',
       },
       {
         index: '02',
-        title: 'Fit-for-purpose builds',
+        title: 'Build to scale and adapt',
         description:
-          'We scope solutions to match your current business size and goals—practical tools your team and customers can actually use with confidence.',
+          'Businesses evolve. We design structured, changeable solutions so your technology grows with you instead of locking you in.',
         accent: 'teal',
       },
       {
         index: '03',
-        title: 'Breadth across platforms',
+        title: 'Replace clutter with speed',
         description:
-          'From public websites to ERP, POS, mobile, desktop, and custom software, we align the right medium to each business requirement.',
+          'Clean hierarchy and intuitive flows help staff and customers finish tasks smoothly—without fighting outdated interfaces.',
         accent: 'indigo',
       },
       {
         index: '04',
-        title: 'Direct three-person collaboration',
+        title: 'Direct three-person partnership',
         description:
-          'With a focused team of three, clients communicate directly with the people designing, building, and supporting their technology.',
+          'Clients work directly with the three people planning, designing, engineering, and refining the product from day one.',
         accent: 'amber',
       },
     ],
@@ -136,21 +210,45 @@ export const siteContent = {
     address: null,
     socialLinks: [],
 
-    // TODO: If an enquiry form is approved later, connect a real form provider/API
-    // without placing secret keys in frontend code.
-    formEnabled: false,
+    // WhatsApp pre-filled enquiry builder (opens wa.me directly; no hidden backend)
+    whatsappFormEnabled: true,
+
+    enquiryOptions: {
+      businessTypes: [
+        'Small or medium-sized enterprise (SME)',
+        'Sole trader / owner-operated business',
+        'Wholesale, import or distribution',
+        'Retail or trading business',
+        'Online business',
+        'Other business type',
+      ],
+      serviceChoices: [
+        'Website / Online Presence',
+        'ERP System',
+        'POS System',
+        'Mobile Application',
+        'Desktop Application',
+        'Custom Software / Other',
+      ],
+      currentStages: [
+        'Starting something new',
+        'Upgrading or replacing old software',
+        'Fixing gaps in current operations',
+        'Exploring options — need advice',
+      ],
+    },
   },
 
   ctaBand: {
     eyebrow: 'Start a conversation',
     heading: 'Have a business challenge technology could simplify?',
     description:
-      'Tell us what your business needs—whether a professional website, ERP, POS, mobile app, desktop tool, or custom solution. Reach us directly by email, phone, or WhatsApp.',
+      'Tell us what your business needs—whether a professional website, ERP, POS, mobile app, desktop tool, or custom solution. Reach us directly by WhatsApp, phone, or email.',
   },
 
   seo: {
     siteTitleSuffix: 'Levosys',
-    defaultTitle: 'Levosys | Practical Technology Solutions for Growing Businesses',
+    defaultTitle: 'Levosys | Intelligence. Innovation. Digital Growth.',
     defaultDescription:
       'We help businesses grow and operate smarter, faster and better through technology. Websites, ERP, POS, mobile apps, desktop apps, and custom software.',
   },

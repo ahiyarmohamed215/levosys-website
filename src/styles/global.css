@@ -17,7 +17,7 @@
   }
 }
 
-/* Visually hidden helper keeping focusable elements visible on focus (MWG pattern) */
+/* Visually hidden helper keeping focusable elements visible on focus */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -36,20 +36,20 @@
   inset-inline-start: 0.75rem;
   z-index: var(--z-skip);
   padding: 0.7rem 1.15rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-navy-900);
   background: var(--color-brand-slash);
   color: var(--color-navy-950);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-sm);
   text-decoration: none;
-  box-shadow: var(--shadow-lg);
 }
 
 /* Subtle route fade — defaults to visible; opts in to motion only under no-preference */
 @media (prefers-reduced-motion: no-preference) {
   .page-enter {
-    animation: levosys-page-enter 280ms var(--ease-out-expo) both;
+    animation: levosys-page-enter 260ms var(--ease-out-expo) both;
   }
 
   @keyframes levosys-page-enter {
@@ -84,8 +84,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Top-level modal drawer @starting-style animation (kept unscoped per MWG guidance) */
-dialog.mobile-drawer {
+/* Top-level modal bottom sheet for mobile "More" navigation (unscoped @starting-style) */
+dialog.mobile-sheet {
   inset: 0;
   inline-size: 100%;
   block-size: 100svh;
@@ -98,13 +98,13 @@ dialog.mobile-drawer {
   overflow: hidden;
 }
 
-dialog.mobile-drawer::backdrop {
-  background: rgba(3, 10, 26, 0.72);
-  backdrop-filter: blur(4px);
+dialog.mobile-sheet::backdrop {
+  background: rgba(3, 10, 26, 0.68);
+  backdrop-filter: blur(5px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  dialog.mobile-drawer {
+  dialog.mobile-sheet {
     opacity: 0;
     transition:
       opacity 220ms var(--ease-standard),
@@ -113,30 +113,35 @@ dialog.mobile-drawer::backdrop {
     transition-behavior: allow-discrete;
   }
 
-  dialog.mobile-drawer[open] {
+  dialog.mobile-sheet[open] {
     opacity: 1;
   }
 
-  dialog.mobile-drawer[open] .mobile-drawer-panel {
-    translate: 0 0;
+  dialog.mobile-sheet .mobile-sheet-card {
+    translate: 0 28px;
+    scale: 0.97;
+    transition:
+      translate 280ms var(--ease-out-expo),
+      scale 280ms var(--ease-out-expo);
   }
 
-  dialog.mobile-drawer .mobile-drawer-panel {
-    translate: 100% 0;
-    transition: translate 280ms var(--ease-out-expo);
+  dialog.mobile-sheet[open] .mobile-sheet-card {
+    translate: 0 0;
+    scale: 1;
   }
 
   @starting-style {
-    dialog.mobile-drawer[open] {
+    dialog.mobile-sheet[open] {
       opacity: 0;
     }
 
-    dialog.mobile-drawer[open] .mobile-drawer-panel {
-      translate: 100% 0;
+    dialog.mobile-sheet[open] .mobile-sheet-card {
+      translate: 0 28px;
+      scale: 0.97;
     }
   }
 
-  dialog.mobile-drawer::backdrop {
+  dialog.mobile-sheet::backdrop {
     opacity: 0;
     transition:
       opacity 220ms var(--ease-standard),
@@ -145,12 +150,12 @@ dialog.mobile-drawer::backdrop {
     transition-behavior: allow-discrete;
   }
 
-  dialog.mobile-drawer[open]::backdrop {
+  dialog.mobile-sheet[open]::backdrop {
     opacity: 1;
   }
 
   @starting-style {
-    dialog.mobile-drawer[open]::backdrop {
+    dialog.mobile-sheet[open]::backdrop {
       opacity: 0;
     }
   }

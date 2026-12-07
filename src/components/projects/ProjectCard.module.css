@@ -1,29 +1,79 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--color-surface-card);
   border: 1px solid var(--color-border-light);
-  box-shadow: var(--shadow-sm);
   block-size: 100%;
-  transition:
-    border-color var(--duration-base) var(--ease-standard),
-    box-shadow var(--duration-base) var(--ease-standard);
+  transition: border-color var(--duration-base) var(--ease-standard);
+}
+
+/* Top border shimmer line activating smoothly on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2.5px;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #38bdf8 40%,
+    #fefefe 55%,
+    #2dd4bf 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-position: 140% 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-standard);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .card {
     transition:
       border-color var(--duration-base) var(--ease-standard),
-      box-shadow var(--duration-base) var(--ease-standard),
       translate var(--duration-base) var(--ease-out-expo);
   }
 
   .card:hover {
-    translate: 0 -4px;
-    border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-md);
+    translate: 0 -5px;
+    border-color: var(--color-brand-primary);
+  }
+
+  .card:hover::before {
+    opacity: 1;
+    animation: card-top-runner 1.6s linear infinite;
+  }
+
+  .detailLink svg {
+    transition: translate var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .card:hover .detailLink svg,
+  .detailLink:hover svg {
+    translate: 4px 0;
+  }
+
+  .externalLink svg {
+    transition: translate var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .externalLink:hover svg {
+    translate: 2px -2px;
+  }
+
+  @keyframes card-top-runner {
+    from {
+      background-position: 160% 0;
+    }
+    to {
+      background-position: -120% 0;
+    }
   }
 }
 
@@ -62,6 +112,7 @@
 .titleLink {
   text-decoration: none;
   color: inherit;
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .titleLink:hover {

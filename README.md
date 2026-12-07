@@ -74,9 +74,9 @@ npm run preview
 │   │   ├── projects/                # Drop zone for approved client screenshots
 │   │   └── team/                    # Drop zone for approved team portraits
 │   ├── components/
-│   │   ├── common/                  # Badge, Button, ContactCtaBand, Container, PageMeta, Reveal, ScrollToTop, SectionHeader
+│   │   ├── common/                  # Badge, BrandSplash, Button, ContactCtaBand, Container, PageMeta, Reveal, ScrollToTop, SectionHeader
 │   │   ├── hero/                    # HeroSection, HeroScene3D (lazy Three.js), HeroFallback, HeroErrorBoundary
-│   │   ├── layout/                  # BrandMark, Header (with native <dialog> mobile drawer), Footer
+│   │   ├── layout/                  # BrandMark, Header (floating top pill + mobile bottom app dock & More sheet), Footer
 │   │   ├── projects/                # ProjectCard, ProjectCover, ProjectFilter
 │   │   ├── services/                # ServiceCard
 │   │   └── team/                    # TeamCard
@@ -93,7 +93,8 @@ npm run preview
 │   │   └── MainLayout.jsx           # Shared header, skip-link, route outlet & footer
 │   ├── pages/                       # Home, About, Services, Capabilities, Projects, ProjectDetail, Team, Contact, NotFound
 │   ├── routes/
-│   │   └── AppRoutes.jsx            # Client-side route table
+│   │   ├── AppRoutes.jsx            # Lazy-loaded client-side route table
+│   │   └── pageLoaders.js           # Dynamic route loaders preloaded during the 8s logo splash
 │   ├── styles/
 │   │   ├── tokens.css               # Brand colours, typography, spacing, radii, shadows & motion tokens
 │   │   ├── reset.css                # Accessible base reset & modal scroll lock
@@ -146,7 +147,7 @@ Per SRS FR-11, `levosys.si` is stored verbatim in `src/data/siteContent.js` with
 
 ### Contact Flow Note
 
-The first release intentionally uses **direct functional contact links** (`mailto:levosys215@gmail.com`, `tel:+94786055054`, and `https://wa.me/94786055054`) with click-to-copy buttons. No website enquiry form is currently connected. If a form is added later, connect a real delivery service/API and **never** expose private API keys in frontend code.
+The Contact page pairs **direct functional contact links** (`mailto:levosys215@gmail.com`, `tel:+94786055054`, and `https://wa.me/94786055054`) with a validated **WhatsApp enquiry form** that formats the visitor’s answers and opens `https://wa.me/94786055054?text=...` directly (with copy-message and `mailto:` fallbacks). No backend database or secret API keys are used—visitors review and send the message from their own WhatsApp app.
 
 ---
 

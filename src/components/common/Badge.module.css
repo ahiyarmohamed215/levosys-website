@@ -69,3 +69,21 @@
   background-color: currentColor;
   flex-shrink: 0;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    animation: badge-dot-breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes badge-dot-breathe {
+    0%,
+    100% {
+      opacity: 0.65;
+      scale: 0.9;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.25;
+    }
+  }
+}

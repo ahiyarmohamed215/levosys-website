@@ -212,11 +212,11 @@ export function HomePage() {
           <Reveal>
             <SectionHeader
               eyebrow="Our team"
-              title="A focused team of three."
-              description="Work directly with the people designing, developing, and delivering your digital solution."
+              title="Three minds. One focused team."
+              description="No agency layers—work straight with the three people handling business discovery, engineering, and delivery."
               action={
                 <Button to="/team" variant="secondary">
-                  <span>Meet the team</span>
+                  <span>How we work together</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </Button>
               }

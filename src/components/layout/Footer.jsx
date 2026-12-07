@@ -18,7 +18,7 @@ export function Footer() {
           <div className={styles.brandCol}>
             <BrandMark showSubtitle size="lg" />
             <p className={styles.proposition}>{brand.coreMessage}</p>
-            <p className={styles.teamNote}>Practical Digital Solutions</p>
+            <p className={styles.teamNote}>{brand.shortTag}</p>
           </div>
 
           <nav aria-label="Footer company">

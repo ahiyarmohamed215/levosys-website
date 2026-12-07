@@ -1,4 +1,4 @@
-/* Shared structural rhythm and surface bands */
+/* Shared structural rhythm and living surface bands (zero shadows) */
 
 .section {
   padding-block: clamp(3.5rem, 7vw, 6.25rem);
@@ -29,6 +29,7 @@
 .surface-dark {
   background: var(--gradient-dark-canvas);
   color: var(--color-on-dark-primary);
+  overflow: clip;
 }
 
 .page-hero-band {
@@ -41,18 +42,78 @@
   border-block-end: 1px solid var(--color-border-dark);
 }
 
-/* Signature ascending diagonal accent rule echoing the Levosys logo slash */
+/* Living subtle architectural grid inside every sub-page hero */
+.page-hero-band::before {
+  content: '';
+  position: absolute;
+  inset: -4rem;
+  background-image:
+    linear-gradient(to right, rgba(189, 211, 234, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(189, 211, 234, 0.055) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse 75% 75% at 72% 42%, #000 22%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 72% 42%, #000 22%, transparent 88%);
+  pointer-events: none;
+}
+
+/* Signature ascending diagonal running light beam echoing the Levosys slash */
 .page-hero-band::after {
   content: '';
   position: absolute;
-  inset-inline-end: -6rem;
-  inset-block-end: -2rem;
-  inline-size: min(44vw, 34rem);
-  block-size: 3px;
-  background: var(--gradient-slash-line);
-  opacity: 0.48;
-  transform: rotate(-18deg);
+  inset-inline-end: -8rem;
+  inset-block-end: 18%;
+  inline-size: min(62vw, 46rem);
+  block-size: 2.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(38, 118, 181, 0.35) 22%,
+    rgba(56, 189, 248, 0.9) 50%,
+    rgba(254, 254, 254, 0.95) 62%,
+    transparent 85%
+  );
+  background-size: 200% 100%;
+  opacity: 0.65;
+  transform: rotate(-16deg);
   pointer-events: none;
+}
+
+.page-hero-band > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero-band::before {
+    animation: levosys-grid-drift 22s linear infinite;
+  }
+
+  .page-hero-band::after {
+    animation: levosys-beam-run 5.4s var(--ease-out-expo) infinite;
+  }
+
+  @keyframes levosys-grid-drift {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(4rem, 4rem, 0);
+    }
+  }
+
+  @keyframes levosys-beam-run {
+    0% {
+      background-position: 140% 0;
+      opacity: 0.28;
+    }
+    50% {
+      opacity: 0.85;
+    }
+    100% {
+      background-position: -120% 0;
+      opacity: 0.28;
+    }
+  }
 }
 
 .grid-2 {

@@ -14,8 +14,7 @@
   background: var(--gradient-cta-band);
   color: var(--color-on-dark-primary);
   padding: clamp(2.25rem, 5vw, 4rem);
-  border: 1px solid rgba(189, 211, 234, 0.22);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(189, 211, 234, 0.24);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
@@ -34,17 +33,35 @@
   position: absolute;
   inset-inline-end: -5rem;
   inset-block-start: 50%;
-  inline-size: min(46vw, 32rem);
-  block-size: 100%;
+  inline-size: min(56vw, 38rem);
+  block-size: 160%;
   background: linear-gradient(
     -20deg,
-    transparent 44%,
-    rgba(254, 254, 254, 0.14) 49.5%,
-    rgba(56, 189, 248, 0.22) 50.5%,
-    transparent 56%
+    transparent 43%,
+    rgba(254, 254, 254, 0.16) 49.2%,
+    rgba(56, 189, 248, 0.28) 50.8%,
+    transparent 57%
   );
   transform: translateY(-50%);
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slashGlow {
+    animation: cta-slash-drift 6.8s ease-in-out infinite;
+  }
+
+  @keyframes cta-slash-drift {
+    0%,
+    100% {
+      transform: translate3d(-4%, -50%, 0);
+      opacity: 0.55;
+    }
+    50% {
+      transform: translate3d(8%, -50%, 0);
+      opacity: 0.95;
+    }
+  }
 }
 
 .content {

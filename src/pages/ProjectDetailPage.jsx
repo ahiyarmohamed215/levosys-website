@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { getProjectBySlug, projects } from '../data/projects';
 import { PageMeta } from '../components/common/PageMeta';
@@ -40,14 +40,6 @@ export function ProjectDetailPage() {
 
       <section className="page-hero-band" data-theme="dark">
         <Container>
-          <div className={styles.breadcrumb}>
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link to="/projects">Projects</Link>
-            <span aria-hidden="true">/</span>
-            <span>{project.name}</span>
-          </div>
-
           <div className={styles.heroCopy}>
             <Badge tone="dark" dot>
               {project.category} · {project.index}

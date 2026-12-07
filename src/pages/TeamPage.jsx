@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, Info } from 'lucide-react';
-import { teamMembers } from '../data/team';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { teamMembers, teamOverview } from '../data/team';
 import { PageMeta } from '../components/common/PageMeta';
 import { Container } from '../components/common/Container';
 import { SectionHeader } from '../components/common/SectionHeader';
@@ -10,58 +9,33 @@ import { TeamCard } from '../components/team/TeamCard';
 import { ContactCtaBand } from '../components/common/ContactCtaBand';
 import styles from './Pages.module.css';
 
-const TEAM_ADVANTAGES = [
-  {
-    index: '01',
-    title: 'Direct communication',
-    description:
-      'Speak directly with the people scoping, designing, and developing your project rather than through multiple account layers.',
-    accent: styles.toneCerulean,
-  },
-  {
-    index: '02',
-    title: 'Shared project understanding',
-    description:
-      'Every team member stays closely aligned on your business requirements and priorities from first conversation through rollout.',
-    accent: styles.toneTeal,
-  },
-  {
-    index: '03',
-    title: 'Focused accountability',
-    description:
-      'A compact three-person team keeps decisions practical, clear, and responsive to real business feedback.',
-    accent: styles.toneIndigo,
-  },
-];
+const TONE_MAP = {
+  cerulean: styles.toneCerulean,
+  teal: styles.toneTeal,
+  indigo: styles.toneIndigo,
+};
 
 export function TeamPage() {
-  const allPending = teamMembers.every((member) => !member.isPublished);
-
   return (
     <>
       <PageMeta
         title="Our Team"
-        description="Meet the three-person team behind Levosys — practical technology solutions for growing businesses."
+        description="Three minds working as one focused team behind Levosys — uniting business discovery, scalable engineering, and hands-on delivery."
       />
 
       <section className="page-hero-band" data-theme="dark">
         <Container>
-          <div className={styles.breadcrumb}>
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Our Team</span>
-          </div>
           <div className={styles.heroCopy}>
-            <span className={styles.heroEyebrow}>Our team</span>
-            <h1 className={styles.heroTitle}>A focused three-person team.</h1>
-            <p className={styles.heroLead}>
-              Levosys currently brings together three people dedicated to building
-              practical, dependable technology solutions for businesses.
-            </p>
+            <span className={styles.heroEyebrow}>{teamOverview.eyebrow}</span>
+            <h1 className={styles.heroTitle}>{teamOverview.headline}</h1>
+            <p className={styles.heroLead}>{teamOverview.lead}</p>
             <div className={styles.heroActions}>
               <Button to="/contact" variant="onDarkPrimary">
-                <span>Contact the team</span>
+                <span>Work with our team</span>
                 <ArrowRight size={16} aria-hidden="true" />
+              </Button>
+              <Button to="/about" variant="onDarkSecondary">
+                <span>Read our story</span>
               </Button>
             </div>
           </div>
@@ -70,26 +44,37 @@ export function TeamPage() {
 
       <section className="section surface-white">
         <Container>
-          <SectionHeader
-            eyebrow="Team profiles"
-            title="The three people behind Levosys"
-            description="Individual profiles are updated directly once each team member’s approved details and portrait are published."
-          />
+          <Reveal>
+            <SectionHeader
+              eyebrow="How the three of us collaborate"
+              title="Known by the work we build together."
+              description="Across every project, our three-person collective covers discovery, engineering, and delivery side by side."
+            />
+          </Reveal>
 
-          {allPending ? (
-            <div className={styles.noticeBar}>
-              <Info size={18} className={styles.noticeIcon} aria-hidden="true" />
-              <p>
-                Individual names, roles, biographies, and portraits are intentionally
-                withheld until approved for public display. Three dedicated profile slots
-                are reserved below.
-              </p>
+          {/* Clean connected 3-node collective strip (zero photos / zero names) */}
+          <Reveal>
+            <div className={styles.collectiveBanner}>
+              <div className={styles.collectiveNodes} aria-hidden="true">
+                <span className={styles.collectiveNode}>01</span>
+                <span className={styles.collectiveConnector} />
+                <span className={styles.collectiveNode}>02</span>
+                <span className={styles.collectiveConnector} />
+                <span className={styles.collectiveNode}>03</span>
+              </div>
+              <div className={styles.collectiveCopy}>
+                <span className={styles.collectiveLabel}>
+                  <ShieldCheck size={15} aria-hidden="true" />
+                  <span>Direct · Private · Work-first</span>
+                </span>
+                <p className={styles.infoDesc}>{teamOverview.privacyNote}</p>
+              </div>
             </div>
-          ) : null}
+          </Reveal>
 
           <div className="grid-3">
             {teamMembers.map((member, idx) => (
-              <Reveal key={member.id} delay={idx * 60}>
+              <Reveal key={member.id} delay={idx * 65}>
                 <TeamCard member={member} />
               </Reveal>
             ))}
@@ -101,14 +86,19 @@ export function TeamPage() {
         <Container>
           <Reveal>
             <SectionHeader
-              eyebrow="Why a focused team"
-              title="Close collaboration from start to launch."
+              eyebrow="Why a tight team works better"
+              title="Direct access from first question to working system."
+              description="Staying compact keeps communication clear, decisions fast, and accountability right where it belongs."
             />
           </Reveal>
           <div className="grid-3">
-            {TEAM_ADVANTAGES.map((item, idx) => (
+            {teamOverview.collectiveTraits.map((item, idx) => (
               <Reveal key={item.index} delay={idx * 55}>
-                <article className={`${styles.infoCard} ${item.accent}`}>
+                <article
+                  className={`${styles.infoCard} ${
+                    TONE_MAP[item.accent] || styles.toneCerulean
+                  }`}
+                >
                   <span className={styles.infoIndex}>{item.index}</span>
                   <h3 className={styles.infoTitle}>{item.title}</h3>
                   <p className={styles.infoDesc}>{item.description}</p>
@@ -119,7 +109,7 @@ export function TeamPage() {
         </Container>
       </section>
 
-      <ContactCtaBand heading="Ready to speak directly with the team?" />
+      <ContactCtaBand heading="Speak straight to the three people building your system." />
     </>
   );
 }

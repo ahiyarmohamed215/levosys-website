@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight, Info } from 'lucide-react';
 import { capabilitiesData } from '../data/capabilities';
 import { PageMeta } from '../components/common/PageMeta';
@@ -32,11 +31,6 @@ export function CapabilitiesPage() {
 
       <section className="page-hero-band" data-theme="dark">
         <Container>
-          <div className={styles.breadcrumb}>
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Capabilities</span>
-          </div>
           <div className={styles.heroCopy}>
             <span className={styles.heroEyebrow}>{capabilitiesData.eyebrow}</span>
             <h1 className={styles.heroTitle}>{capabilitiesData.headline}</h1>

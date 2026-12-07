@@ -7,9 +7,10 @@ import { Container } from '../common/Container';
 import { Button } from '../common/Button';
 import { HeroErrorBoundary } from './HeroErrorBoundary';
 import { HeroFallback } from './HeroFallback';
+import { loadHeroScene3D } from '../../routes/pageLoaders';
 import styles from './HeroSection.module.css';
 
-const HeroScene3D = lazy(() => import('./HeroScene3D'));
+const HeroScene3D = lazy(loadHeroScene3D);
 
 const SERVICE_TAGS = [
   'Websites',
@@ -48,7 +49,7 @@ export function HeroSection() {
         <div className={styles.copyCol}>
           <span className={styles.eyebrowPill}>
             <span className={styles.eyebrowSlash} aria-hidden="true" />
-            <span>{siteContent.brand.name} · {siteContent.brand.shortTag}</span>
+            <span>{siteContent.brand.shortTag}</span>
           </span>
 
           <h1 className={styles.headline}>

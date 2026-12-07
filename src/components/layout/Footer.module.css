@@ -4,6 +4,13 @@
   color: var(--color-on-dark-secondary);
   border-block-start: 1px solid rgba(189, 211, 234, 0.16);
   overflow: clip;
+  padding-block-end: calc(var(--mobile-dock-clearance) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 62rem) {
+  .footer {
+    padding-block-end: 0;
+  }
 }
 
 .topAccent {
@@ -11,12 +18,29 @@
   background: linear-gradient(
     90deg,
     var(--color-navy-950) 0%,
-    var(--color-brand-primary) 28%,
-    var(--color-accent-cyan-bright) 58%,
-    var(--color-brand-slash) 76%,
+    var(--color-brand-primary) 26%,
+    var(--color-accent-cyan-bright) 50%,
+    var(--color-brand-slash) 60%,
+    var(--color-accent-teal-bright) 72%,
     var(--color-navy-950) 100%
   );
-  opacity: 0.72;
+  background-size: 200% 100%;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .topAccent {
+    animation: footer-beam-flow 8s linear infinite;
+  }
+
+  @keyframes footer-beam-flow {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
 }
 
 .main {

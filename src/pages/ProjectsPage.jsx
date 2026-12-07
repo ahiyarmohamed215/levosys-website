@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import { projectCategories, projects } from '../data/projects';
 import { PageMeta } from '../components/common/PageMeta';
@@ -47,11 +46,6 @@ export function ProjectsPage() {
 
       <section className="page-hero-band" data-theme="dark">
         <Container>
-          <div className={styles.breadcrumb}>
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Projects</span>
-          </div>
           <div className={styles.heroCopy}>
             <span className={styles.heroEyebrow}>Project portfolio</span>
             <h1 className={styles.heroTitle}>

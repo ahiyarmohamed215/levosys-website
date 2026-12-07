@@ -104,10 +104,117 @@
 }
 
 .headlineAccent {
-  background: linear-gradient(95deg, #d0e2ee 0%, #81b3d8 48%, #38bdf8 100%);
+  background: linear-gradient(
+    95deg,
+    #d0e2ee 0%,
+    #81b3d8 32%,
+    #38bdf8 54%,
+    #fefefe 70%,
+    #81b3d8 100%
+  );
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gridOverlay {
+    animation: hero-grid-drift 28s linear infinite;
+  }
+
+  .ambientGlow {
+    animation: hero-aura-breathe 9s ease-in-out infinite;
+  }
+
+  .headlineAccent {
+    animation: hero-text-shimmer 7.5s ease-in-out infinite;
+  }
+
+  .eyebrowPill {
+    animation: hero-rise 620ms var(--ease-out-expo) 40ms both;
+  }
+
+  .headline {
+    animation: hero-rise 700ms var(--ease-out-expo) 120ms both;
+  }
+
+  .coreMessage {
+    animation: hero-rise 680ms var(--ease-out-expo) 220ms both;
+  }
+
+  .supporting {
+    animation: hero-rise 680ms var(--ease-out-expo) 300ms both;
+  }
+
+  .actions {
+    animation: hero-rise 680ms var(--ease-out-expo) 380ms both;
+  }
+
+  .serviceChip {
+    animation: hero-rise 520ms var(--ease-out-expo) both;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      translate var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .serviceChip:nth-child(1) { animation-delay: 420ms; }
+  .serviceChip:nth-child(2) { animation-delay: 470ms; }
+  .serviceChip:nth-child(3) { animation-delay: 520ms; }
+  .serviceChip:nth-child(4) { animation-delay: 570ms; }
+  .serviceChip:nth-child(5) { animation-delay: 620ms; }
+  .serviceChip:nth-child(6) { animation-delay: 670ms; }
+
+  .serviceChip:hover {
+    translate: 0 -2px;
+    border-color: rgba(129, 179, 216, 0.52);
+    background-color: rgba(56, 189, 248, 0.16);
+    color: var(--color-brand-slash);
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes hero-grid-drift {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 4.5rem 4.5rem;
+    }
+  }
+
+  @keyframes hero-aura-breathe {
+    0%,
+    100% {
+      transform: scale(1) translate3d(0, 0, 0);
+      opacity: 0.9;
+    }
+    50% {
+      transform: scale(1.09) translate3d(-18px, 12px, 0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes hero-text-shimmer {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
 }
 
 @media (forced-colors: active) {

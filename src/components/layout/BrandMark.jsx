@@ -24,7 +24,7 @@ export function BrandMark({ showSubtitle = false, size = 'md', onClick }) {
       <span className={styles.textGroup}>
         <span className={styles.wordmark}>{siteContent.brand.name}</span>
         {showSubtitle ? (
-          <span className={styles.subtitle}>Technology Solutions</span>
+          <span className={styles.subtitle}>{siteContent.brand.shortTag}</span>
         ) : null}
       </span>
     </Link>

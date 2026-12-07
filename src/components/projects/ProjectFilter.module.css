@@ -30,6 +30,25 @@
   color: var(--color-navy-900);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .pill {
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      translate var(--duration-fast) var(--ease-out-expo),
+      scale var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .pill:hover {
+    translate: 0 -2px;
+  }
+
+  .pill:active {
+    scale: 0.96;
+  }
+}
+
 .pill[aria-pressed='true'] {
   background-color: var(--color-navy-900);
   border-color: var(--color-navy-900);

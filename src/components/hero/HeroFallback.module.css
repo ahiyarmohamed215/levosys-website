@@ -11,5 +11,85 @@
 .svg {
   inline-size: min(100%, 34rem);
   block-size: auto;
-  filter: drop-shadow(0 28px 46px rgba(2, 10, 28, 0.55));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prismFloat {
+    animation: hf-float var(--f-dur, 4.8s) ease-in-out infinite;
+    animation-delay: var(--f-delay, 0s);
+  }
+
+  .slashFloat {
+    animation: hf-slash-float 5.2s ease-in-out infinite;
+  }
+
+  .trailRunner {
+    stroke-dasharray: 28 72;
+    stroke-dashoffset: 100;
+    animation: hf-trail-run 3.1s linear infinite;
+  }
+
+  .ringSpin {
+    transform-box: view-box;
+    transform-origin: 298px 252px;
+    stroke-dashoffset: 0;
+    animation: hf-ring-dash 14s linear infinite;
+  }
+
+  .nodeTwinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hf-node-pulse 3s ease-in-out infinite;
+    animation-delay: var(--n-delay, 0s);
+  }
+
+  @keyframes hf-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+
+  @keyframes hf-slash-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes hf-trail-run {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes hf-ring-dash {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -120;
+    }
+  }
+
+  @keyframes hf-node-pulse {
+    0%,
+    100% {
+      opacity: 0.55;
+      scale: 0.85;
+    }
+    50% {
+      opacity: 1;
+      scale: 1.3;
+    }
+  }
 }

@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Code2,
@@ -45,11 +44,6 @@ export function ServicesPage() {
 
       <section className="page-hero-band" data-theme="dark">
         <Container>
-          <div className={styles.breadcrumb}>
-            <Link to="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Services</span>
-          </div>
           <div className={styles.heroCopy}>
             <span className={styles.heroEyebrow}>Services</span>
             <h1 className={styles.heroTitle}>

@@ -16,7 +16,6 @@
   overflow: hidden;
   background-color: var(--color-navy-950);
   border: 1px solid rgba(189, 211, 234, 0.28);
-  box-shadow: 0 4px 12px rgba(2, 10, 26, 0.36);
   flex-shrink: 0;
   display: grid;
   place-items: center;

@@ -1,0 +1,49 @@
+.track {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 60;
+  block-size: 2.5px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.bar {
+  block-size: 100%;
+  inline-size: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(
+    90deg,
+    #2676b5 0%,
+    #38bdf8 48%,
+    #2dd4bf 78%,
+    #fefefe 100%
+  );
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .bar {
+      transform: scaleX(0);
+      animation: levosys-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes levosys-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    display: none;
+  }
+}
