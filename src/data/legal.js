@@ -73,7 +73,7 @@ export const privacyPolicy = {
       number: '04',
       heading: 'Cookies & Browser Storage',
       paragraphs: [
-        'This version of the website does not use third-party advertising trackers or analytics cookies. It uses lightweight browser sessionStorage strictly for one interface preference: remembering if you clicked the close button to dismiss the floating greeting pill during your current browsing session. Clearing or closing your browser tab clears that preference.',
+        'This version of the website does not use third-party advertising trackers or analytics cookies. It uses lightweight browser sessionStorage strictly for local interface preferences: remembering if you dismissed the floating greeting pill and ensuring the opening logo splash plays only once per browsing session. Closing your browser tab clears those preferences.',
         'If analytics or additional services are added in the future, this Privacy Policy will be updated before or at the time those changes go live.',
       ],
     },
