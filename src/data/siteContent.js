@@ -206,8 +206,28 @@ export const siteContent = {
     emailHref: 'mailto:levosys215@gmail.com',
 
     address: '47/10, Borala Road, Weligama, Sri Lanka',
-    // TODO: Add social links only if approved for public display.
-    socialLinks: [],
+    socialLinks: [
+      {
+        id: 'tiktok',
+        label: 'TikTok',
+        href: 'https://www.tiktok.com/@levosys.si?_r=1&_t=ZS-9C2EASKc804',
+      },
+      {
+        id: 'facebook',
+        label: 'Facebook',
+        href: 'https://www.facebook.com/share/1A6Saqq4T3/?mibextid=wwXIfr',
+      },
+      {
+        id: 'instagram',
+        label: 'Instagram',
+        href: 'https://www.instagram.com/levosys?cnvx=MTg0ZjQxa2d1NDQ1aQ==',
+      },
+      {
+        id: 'linkedin',
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/company/levosyss/',
+      },
+    ],
 
     // WhatsApp pre-filled enquiry builder (opens wa.me directly; no hidden backend)
     whatsappFormEnabled: true,

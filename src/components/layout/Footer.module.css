@@ -84,6 +84,52 @@
   color: var(--color-brand-sky);
 }
 
+.socialList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-block-start: 0.25rem;
+}
+
+.socialBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(189, 211, 234, 0.24);
+  background-color: rgba(189, 211, 234, 0.07);
+  color: var(--color-on-dark-secondary);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.socialBtn:hover {
+  background-color: rgba(56, 189, 248, 0.18);
+  border-color: var(--color-accent-cyan-bright);
+  color: var(--color-brand-slash);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .socialBtn {
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      translate var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .socialBtn:hover {
+    translate: 0 -2px;
+  }
+}
+
 .colHeading {
   font-family: var(--font-display);
   font-size: 0.88rem;
