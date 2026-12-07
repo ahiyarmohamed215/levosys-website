@@ -1,0 +1,119 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  block-size: 100%;
+}
+
+.portraitArea {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.cerulean {
+  background: linear-gradient(145deg, #eaf2f9 0%, #d4e6f6 100%);
+  --slot-accent: #2676b5;
+}
+
+.teal {
+  background: linear-gradient(145deg, #e7f6f4 0%, #cdece8 100%);
+  --slot-accent: #0f766e;
+}
+
+.indigo {
+  background: linear-gradient(145deg, #eceffd 0%, #d6dcfa 100%);
+  --slot-accent: #3f4fd6;
+}
+
+.portraitImg {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.avatarBadge {
+  inline-size: 5rem;
+  block-size: 5rem;
+  border-radius: 50%;
+  background-color: var(--color-surface-white);
+  border: 2px solid var(--slot-accent, var(--color-brand-primary));
+  color: var(--slot-accent, var(--color-brand-primary));
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.slotNumber {
+  position: absolute;
+  inset-block-start: 0.9rem;
+  inset-inline-start: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.88);
+  color: var(--color-navy-900);
+  border: 1px solid var(--color-border-light);
+}
+
+.body {
+  padding: clamp(1.25rem, 2.4vw, 1.65rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1 0 auto;
+}
+
+.name {
+  font-size: 1.2rem;
+  color: var(--color-ink-primary);
+}
+
+.role {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-brand-deep);
+}
+
+.pendingRole {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.bio {
+  font-size: 0.94rem;
+  line-height: var(--leading-normal);
+  color: var(--color-ink-secondary);
+}
+
+.profileLink {
+  margin-block-start: auto;
+  padding-block-start: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-brand-deep);
+  text-decoration: none;
+}
+
+.profileLink:hover {
+  text-decoration: underline;
+}

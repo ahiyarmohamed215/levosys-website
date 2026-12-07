@@ -1,0 +1,51 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-block-end: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.65rem;
+  padding-inline: 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-surface-white);
+  color: var(--color-ink-secondary);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.pill:hover {
+  border-color: var(--color-brand-primary);
+  color: var(--color-navy-900);
+}
+
+.pill[aria-pressed='true'] {
+  background-color: var(--color-navy-900);
+  border-color: var(--color-navy-900);
+  color: var(--color-brand-slash);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.1rem 0.42rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-tint);
+  color: var(--color-ink-secondary);
+}
+
+.pill[aria-pressed='true'] .count {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: var(--color-brand-slash);
+}

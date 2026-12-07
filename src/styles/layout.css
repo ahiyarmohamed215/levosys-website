@@ -1,0 +1,84 @@
+/* Shared structural rhythm and surface bands */
+
+.section {
+  padding-block: clamp(3.5rem, 7vw, 6.25rem);
+  position: relative;
+}
+
+.section-compact {
+  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+  position: relative;
+}
+
+.surface-white {
+  background-color: var(--color-surface-white);
+  color: var(--color-ink-primary);
+}
+
+.surface-mist {
+  background-color: var(--color-surface-mist);
+  color: var(--color-ink-primary);
+  border-block: 1px solid var(--color-border-light);
+}
+
+.surface-tint {
+  background-color: var(--color-surface-tint);
+  color: var(--color-ink-primary);
+}
+
+.surface-dark {
+  background: var(--gradient-dark-canvas);
+  color: var(--color-on-dark-primary);
+}
+
+.page-hero-band {
+  background: var(--gradient-dark-canvas);
+  color: var(--color-on-dark-primary);
+  padding-block-start: calc(var(--header-height) + clamp(2.75rem, 5vw, 4.5rem));
+  padding-block-end: clamp(3rem, 6vw, 4.75rem);
+  position: relative;
+  overflow: clip;
+  border-block-end: 1px solid var(--color-border-dark);
+}
+
+/* Signature ascending diagonal accent rule echoing the Levosys logo slash */
+.page-hero-band::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -6rem;
+  inset-block-end: -2rem;
+  inline-size: min(44vw, 34rem);
+  block-size: 3px;
+  background: var(--gradient-slash-line);
+  opacity: 0.48;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+@media (min-width: 44rem) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

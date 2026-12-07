@@ -1,0 +1,71 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-inline: 0.72rem;
+  padding-block: 0.28rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  border: 1px solid transparent;
+}
+
+.cerulean {
+  background-color: #e4f0fa;
+  color: #154d7a;
+  border-color: #bdd8ef;
+}
+
+.cyan {
+  background-color: var(--color-accent-cyan-soft);
+  color: #075985;
+  border-color: #bae6fd;
+}
+
+.teal {
+  background-color: var(--color-accent-teal-soft);
+  color: #115e59;
+  border-color: #99f6e4;
+}
+
+.indigo {
+  background-color: var(--color-accent-indigo-soft);
+  color: #312e81;
+  border-color: #c7d2fe;
+}
+
+.amber {
+  background-color: var(--color-accent-amber-soft);
+  color: #78350f;
+  border-color: #fde68a;
+}
+
+.coral {
+  background-color: var(--color-accent-coral-soft);
+  color: #9a3412;
+  border-color: #fed7aa;
+}
+
+.neutral {
+  background-color: var(--color-surface-tint);
+  color: var(--color-ink-secondary);
+  border-color: var(--color-border-light);
+}
+
+.dark {
+  background-color: rgba(129, 179, 216, 0.14);
+  color: var(--color-brand-ice);
+  border-color: rgba(189, 211, 234, 0.28);
+}
+
+.dot {
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}

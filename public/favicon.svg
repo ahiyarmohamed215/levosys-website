@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Levosys">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="68%">
+      <stop offset="0%" stop-color="#0A1B47"/>
+      <stop offset="100%" stop-color="#06142F"/>
+    </radialGradient>
+    <linearGradient id="ls" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D0E2EE"/>
+      <stop offset="48%" stop-color="#81B3D8"/>
+      <stop offset="100%" stop-color="#2676B5"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- Provisional geometric monogram mark inspired by the supplied Levosys logo; replace with official vector SVG when available -->
+  <path d="M18 16h7.5v17.2L18 37.8V16z" fill="url(#ls)"/>
+  <path d="M29 16h17.8l-11 7.2H29v7.1L29 31.2V16z" fill="url(#ls)"/>
+  <path d="M17 47.5h29.5c2.2 0 4-1.8 4-4V27.6l-7.5 4.9v8H27.7L17 47.5z" fill="url(#ls)"/>
+  <path d="M8.5 48.2L48.4 20.6c2.1-1.3 4.8.2 4.8 2.7 0 1.2-.6 2.3-1.7 2.9L9.8 49.4c-.9.5-1.9-.6-1.3-1.2z" fill="#FEFEFE"/>
+</svg>

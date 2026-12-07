@@ -1,0 +1,64 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  text-decoration: none;
+  color: var(--color-on-dark-primary);
+  flex-shrink: 0;
+  min-block-size: 2.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.logoFrame {
+  inline-size: 2.45rem;
+  block-size: 2.45rem;
+  border-radius: 0.62rem;
+  overflow: hidden;
+  background-color: var(--color-navy-950);
+  border: 1px solid rgba(189, 211, 234, 0.28);
+  box-shadow: 0 4px 12px rgba(2, 10, 26, 0.36);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.lg .logoFrame {
+  inline-size: 2.85rem;
+  block-size: 2.85rem;
+  border-radius: 0.72rem;
+}
+
+.logoImg {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--color-brand-slash);
+}
+
+.lg .wordmark {
+  font-size: 1.38rem;
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-sky);
+  margin-block-start: 0.16rem;
+}

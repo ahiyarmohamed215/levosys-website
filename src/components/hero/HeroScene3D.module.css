@@ -1,0 +1,19 @@
+.canvasWrap {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 19rem;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out-expo);
+}
+
+.ready {
+  opacity: 1;
+}
+
+.canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  touch-action: pan-y;
+}
