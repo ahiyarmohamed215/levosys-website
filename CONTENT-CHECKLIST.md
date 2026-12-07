@@ -64,7 +64,8 @@ Edit `src/data/projects.js` and place approved screenshots in `src/assets/projec
 - [x] **Verify domain spelling & ownership (`levosys.si`):** Confirmed live on Vercel (`domainVerified: true` in `src/data/siteContent.js`, dynamic `canonical` / `og:url` in `index.html` & `PageMeta.jsx`, plus `public/robots.txt` and `public/sitemap.xml`).
 - [ ] **Confirm active inbox:** Verify `levosys215@gmail.com` is monitored for incoming business enquiries.
 - [ ] **Confirm telephone & WhatsApp:** Verify `+94 78 605 5054` (`+94786055054` / `https://wa.me/94786055054`) accepts both voice calls and WhatsApp messages.
-- [ ] **Social links & office address (optional):** Currently none supplied and intentionally omitted. Supply only links/locations meant to be public.
+- [x] **Office address:** Added `47/10, Borala Road, Weligama, Sri Lanka` in `src/data/siteContent.js` (displayed in the footer and Contact page; `levosys.si` hidden from visible UI while remaining active in SEO tags, `robots.txt`, and `sitemap.xml`).
+- [ ] **Social links (optional):** Currently none supplied and intentionally omitted. Supply only links meant to be public.
 - [x] **WhatsApp enquiry form:** Quick validated brief added on `/contact` opening pre-filled messages directly via `https://wa.me/94786055054?text=...` (with copy & `mailto:` fallbacks, no backend or secret keys required).
 - [ ] *(Optional)* Decide later if you also want an automated server/API email form delivery provider.
 - [ ] **Review Privacy Policy (`/privacy`) & Terms & Conditions (`/terms`):** Confirm `legalMeta` details in `src/data/legal.js` (formal entity name/registration status, governing law, `lastUpdated` date), obtain legal review if required (e.g. Sri Lanka PDPA), and flip `isDraftNoticeVisible: false` once approved.

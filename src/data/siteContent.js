@@ -189,9 +189,10 @@ export const siteContent = {
   },
 
   contact: {
-    // Confirmed live domain hosted on Vercel
+    // Confirmed live domain for SEO (canonical, og:url, sitemap) — hidden from visible UI text
     domain: 'levosys.si',
     domainVerified: true,
+    showDomainInUi: false,
 
     phoneDisplay: '+94 78 605 5054',
     phoneHref: 'tel:+94786055054',
@@ -204,8 +205,8 @@ export const siteContent = {
     email: 'levosys215@gmail.com',
     emailHref: 'mailto:levosys215@gmail.com',
 
-    // TODO: Add only if owner approves publishing physical address or social media links.
-    address: null,
+    address: '47/10, Borala Road, Weligama, Sri Lanka',
+    // TODO: Add social links only if approved for public display.
     socialLinks: [],
 
     // WhatsApp pre-filled enquiry builder (opens wa.me directly; no hidden backend)

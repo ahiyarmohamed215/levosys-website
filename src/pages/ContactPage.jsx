@@ -4,8 +4,8 @@ import {
   CheckCircle2,
   Copy,
   ExternalLink,
-  Globe,
   Mail,
+  MapPin,
   MessageCircle,
   Phone,
   RotateCcw,
@@ -618,28 +618,35 @@ export function ContactPage() {
                 </article>
               </Reveal>
 
-              {contact.domainVerified ? (
-                <article className={`${styles.infoCard} ${styles.toneCyan}`}>
-                  <div className={styles.serviceDetailHead} style={{ marginBlockEnd: 0 }}>
-                    <span className={styles.serviceDetailIcon} aria-hidden="true">
-                      <Globe size={20} />
-                    </span>
-                    <div>
-                      <span className={styles.infoIndex}>Official website</span>
-                      <p className={styles.contactValue}>
-                        <a
-                          href={`https://${contact.domain}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.metaExternal}
-                        >
-                          <span>{contact.domain}</span>
-                          <ExternalLink size={14} aria-hidden="true" />
-                        </a>
-                      </p>
+              {contact.address ? (
+                <Reveal delay={185}>
+                  <article className={`${styles.contactCard} ${styles.toneCyan}`}>
+                    <span className={styles.infoIndex}>Location</span>
+                    <h3 className={styles.infoTitle}>Address</h3>
+                    <p className={styles.contactValue}>{contact.address}</p>
+                    <div className={styles.contactActions}>
+                      <button
+                        type="button"
+                        className={styles.copyBtn}
+                        onClick={() => handleCopy('address', contact.address, 'Address')}
+                      >
+                        {copiedKey === 'address' ? (
+                          <>
+                            <Check size={14} aria-hidden="true" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <MapPin size={14} aria-hidden="true" />
+                            <span>
+                              Copy <span className="visually-hidden">address</span>
+                            </span>
+                          </>
+                        )}
+                      </button>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </Reveal>
               ) : null}
             </aside>
           </div>

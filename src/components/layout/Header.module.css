@@ -287,6 +287,12 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  outline: none;
+}
+
+.sheetBackdropLayout .sheetCard:focus,
+.sheetBackdropLayout .sheetCard:focus-visible {
+  outline: none;
 }
 
 .sheetHandle {
@@ -320,13 +326,19 @@
   min-inline-size: 2.5rem;
   min-block-size: 2.5rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(189, 211, 234, 0.28);
-  background-color: rgba(189, 211, 234, 0.08);
+  border: 0;
+  background-color: rgba(255, 255, 255, 0.1);
   color: var(--color-on-dark-primary);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .sheetCloseBtn:hover {
-  background-color: rgba(189, 211, 234, 0.18);
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.sheetHeader .sheetCloseBtn:focus-visible {
+  outline: 1.5px solid rgba(254, 254, 254, 0.72);
+  outline-offset: 2px;
 }
 
 .sheetNavList {

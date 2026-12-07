@@ -66,6 +66,7 @@ export function Header() {
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) {
       dialog.showModal();
+      sheetCardRef.current?.focus({ preventScroll: true });
       setSheetOpen(true);
     }
   }, []);
@@ -195,7 +196,11 @@ export function Header() {
         data-theme="dark"
       >
         <div className={styles.sheetBackdropLayout}>
-          <div ref={sheetCardRef} className={`${styles.sheetCard} mobile-sheet-card`}>
+          <div
+            ref={sheetCardRef}
+            tabIndex={-1}
+            className={`${styles.sheetCard} mobile-sheet-card`}
+          >
             <div className={styles.sheetHandle} aria-hidden="true" />
 
             <div className={styles.sheetHeader}>
@@ -205,7 +210,6 @@ export function Header() {
                 className={styles.sheetCloseBtn}
                 onClick={closeSheet}
                 aria-label="Close menu"
-                autoFocus
               >
                 <X size={18} aria-hidden="true" />
               </button>

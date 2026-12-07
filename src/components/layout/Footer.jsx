@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Globe, Mail, MessageCircle, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { siteContent } from '../../data/siteContent';
 import { services } from '../../data/services';
 import { Container } from '../common/Container';
@@ -83,17 +83,12 @@ export function Footer() {
                   <span>WhatsApp: {contact.whatsappDisplay}</span>
                 </a>
               </li>
-              {contact.domainVerified ? (
+              {contact.address ? (
                 <li>
-                  <a
-                    href={`https://${contact.domain}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.contactLink}
-                  >
-                    <Globe size={16} className={styles.contactIcon} aria-hidden="true" />
-                    <span>{contact.domain}</span>
-                  </a>
+                  <div className={styles.addressItem}>
+                    <MapPin size={16} className={styles.contactIcon} aria-hidden="true" />
+                    <span>{contact.address}</span>
+                  </div>
                 </li>
               ) : null}
             </ul>
@@ -110,19 +105,6 @@ export function Footer() {
             <Link to="/terms" className={styles.domainLink}>
               Terms &amp; Conditions
             </Link>
-            {contact.domainVerified ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <a
-                  href={`https://${contact.domain}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.domainLink}
-                >
-                  {contact.domain}
-                </a>
-              </>
-            ) : null}
           </nav>
         </div>
       </Container>
