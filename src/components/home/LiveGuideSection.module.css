@@ -55,25 +55,6 @@
   background-color: #34d399;
 }
 
-.pausePromptBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-block-size: 2rem;
-  padding-inline: 0.65rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(189, 211, 234, 0.24);
-  background-color: rgba(189, 211, 234, 0.07);
-  color: var(--color-on-dark-muted);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-}
-
-.pausePromptBtn:hover {
-  color: var(--color-brand-slash);
-  border-color: var(--color-brand-sky);
-}
-
 .questionStage {
   min-block-size: 4.5rem;
   display: flex;

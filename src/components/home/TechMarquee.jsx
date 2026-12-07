@@ -1,11 +1,8 @@
-import { useState } from 'react';
 import {
   Code2,
   Globe,
   Layers,
   Monitor,
-  Pause,
-  Play,
   ScanBarcode,
   Smartphone,
 } from 'lucide-react';
@@ -121,15 +118,12 @@ function MarqueeGroup({ hidden = false }) {
 }
 
 /**
- * Slim (~1 cm) seamless horizontal marquee right beneath the Home hero.
- * Pauses on hover, focus, or explicit Pause button click (WCAG 2.2.2).
+ * Slim (~1 cm) continuous seamless horizontal marquee right beneath the Home hero.
  */
 export function TechMarquee() {
-  const [paused, setPaused] = useState(false);
-
   return (
     <section
-      className={`${styles.strip} ${paused ? styles.paused : ''}`}
+      className={styles.strip}
       aria-label="Technologies and solution areas"
       data-theme="dark"
     >
@@ -139,19 +133,6 @@ export function TechMarquee() {
           <MarqueeGroup hidden />
         </div>
       </div>
-
-      <button
-        type="button"
-        className={styles.pauseBtn}
-        onClick={() => setPaused((prev) => !prev)}
-        aria-label={paused ? 'Play technology marquee' : 'Pause technology marquee'}
-      >
-        {paused ? (
-          <Play size={12} aria-hidden="true" />
-        ) : (
-          <Pause size={12} aria-hidden="true" />
-        )}
-      </button>
     </section>
   );
 }

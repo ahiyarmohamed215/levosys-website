@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircle, Pause, Play } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import logoImg from '../../assets/brand/levosys-logo.jpg';
 import { siteContent } from '../../data/siteContent';
 import { conversationOptions, rotatingQuestions } from '../../data/conversation';
@@ -17,16 +17,15 @@ import styles from './LiveGuideSection.module.css';
 export function LiveGuideSection() {
   const reducedMotion = useReducedMotion();
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [rotationPaused, setRotationPaused] = useState(false);
   const [selectedId, setSelectedId] = useState(conversationOptions[0].id);
 
   useEffect(() => {
-    if (reducedMotion || rotationPaused) return undefined;
+    if (reducedMotion) return undefined;
     const timer = window.setInterval(() => {
       setQuestionIndex((prev) => (prev + 1) % rotatingQuestions.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [reducedMotion, rotationPaused]);
+  }, [reducedMotion]);
 
   const active =
     conversationOptions.find((item) => item.id === selectedId) ||
@@ -47,25 +46,6 @@ export function LiveGuideSection() {
                   <span className={styles.liveDot} aria-hidden="true" />
                   <span>Tell us what brings you here</span>
                 </span>
-                {!reducedMotion ? (
-                  <button
-                    type="button"
-                    className={styles.pausePromptBtn}
-                    onClick={() => setRotationPaused((prev) => !prev)}
-                  >
-                    {rotationPaused ? (
-                      <>
-                        <Play size={11} aria-hidden="true" />
-                        <span>Resume prompts</span>
-                      </>
-                    ) : (
-                      <>
-                        <Pause size={11} aria-hidden="true" />
-                        <span>Pause prompts</span>
-                      </>
-                    )}
-                  </button>
-                ) : null}
               </div>
 
               <div className={styles.questionStage}>

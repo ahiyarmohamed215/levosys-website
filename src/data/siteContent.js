@@ -189,11 +189,9 @@ export const siteContent = {
   },
 
   contact: {
-    // IMPORTANT (SRS FR-11): Keep exact supplied domain string 'levosys.si'.
-    // Do NOT change the extension silently. Flip domainVerified to true only after
-    // confirming exact spelling, DNS configuration, and ownership before launch.
+    // Confirmed live domain hosted on Vercel
     domain: 'levosys.si',
-    domainVerified: false,
+    domainVerified: true,
 
     phoneDisplay: '+94 78 605 5054',
     phoneHref: 'tel:+94786055054',

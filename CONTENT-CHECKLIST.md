@@ -61,7 +61,7 @@ Edit `src/data/projects.js` and place approved screenshots in `src/assets/projec
 
 ## 5. Contact Information, Domain & Hosting
 
-- [ ] **Verify domain spelling & ownership (`levosys.si`):** Stored verbatim in `src/data/siteContent.js` (`domain: 'levosys.si'`, `domainVerified: false`). Confirm `.si` is the intended extension, DNS records are active under Levosys control, and flip `domainVerified: true` (plus update `index.html` canonical / `og:url`).
+- [x] **Verify domain spelling & ownership (`levosys.si`):** Confirmed live on Vercel (`domainVerified: true` in `src/data/siteContent.js`, dynamic `canonical` / `og:url` in `index.html` & `PageMeta.jsx`, plus `public/robots.txt` and `public/sitemap.xml`).
 - [ ] **Confirm active inbox:** Verify `levosys215@gmail.com` is monitored for incoming business enquiries.
 - [ ] **Confirm telephone & WhatsApp:** Verify `+94 78 605 5054` (`+94786055054` / `https://wa.me/94786055054`) accepts both voice calls and WhatsApp messages.
 - [ ] **Social links & office address (optional):** Currently none supplied and intentionally omitted. Supply only links/locations meant to be public.

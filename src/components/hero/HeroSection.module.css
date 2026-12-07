@@ -321,34 +321,3 @@
   opacity: 0;
   pointer-events: none;
 }
-
-/* WCAG 2.2.2 Pause/Play control for continuous 3D ambient animation */
-.motionControl {
-  position: absolute;
-  inset-inline-end: 0.5rem;
-  inset-block-end: 0.5rem;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-block-size: 2.35rem;
-  padding-inline: 0.78rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(189, 211, 234, 0.28);
-  background-color: rgba(6, 20, 47, 0.76);
-  backdrop-filter: blur(8px);
-  color: var(--color-on-dark-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
-}
-
-.motionControl:hover {
-  background-color: rgba(14, 38, 89, 0.92);
-  color: var(--color-brand-slash);
-  border-color: var(--color-brand-sky);
-}

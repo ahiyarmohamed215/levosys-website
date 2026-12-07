@@ -94,42 +94,9 @@
   flex-shrink: 0;
 }
 
-/* Subtle WCAG 2.2.2 Pause/Play control tucked flush on the right edge */
-.pauseBtn {
-  position: relative;
-  z-index: 2;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 2.15rem;
-  block-size: 2.15rem;
-  margin-inline-end: max(0.5rem, var(--gutter));
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(189, 211, 234, 0.22);
-  background-color: rgba(6, 20, 47, 0.92);
-  color: var(--color-on-dark-muted);
-  transition:
-    color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard);
-}
-
-.pauseBtn:hover {
-  color: var(--color-brand-slash);
-  border-color: var(--color-brand-sky);
-  background-color: rgba(14, 38, 89, 0.9);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .track {
     animation: levosys-marquee-scroll 34s linear infinite;
-  }
-
-  .strip:hover .track,
-  .strip:focus-within .track,
-  .paused .track {
-    animation-play-state: paused;
   }
 
   @keyframes levosys-marquee-scroll {
@@ -157,10 +124,6 @@
   }
 
   .duplicate {
-    display: none;
-  }
-
-  .pauseBtn {
     display: none;
   }
 }

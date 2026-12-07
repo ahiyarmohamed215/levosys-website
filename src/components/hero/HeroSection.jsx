@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
-import { ArrowRight, Pause, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { siteContent } from '../../data/siteContent';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useWebGLSupport } from '../../hooks/useWebGLSupport';
@@ -26,7 +26,6 @@ export function HeroSection() {
   const webgl = useWebGLSupport();
   const [sceneFailed, setSceneFailed] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
-  const [motionPaused, setMotionPaused] = useState(false);
 
   const handleFallback = useCallback(() => {
     setSceneFailed(true);
@@ -98,34 +97,12 @@ export function HeroSection() {
               <HeroErrorBoundary fallback={null} onError={handleFallback}>
                 <Suspense fallback={null}>
                   <HeroScene3D
-                    paused={motionPaused}
                     onFallback={handleFallback}
                     onReady={handleReady}
                   />
                 </Suspense>
               </HeroErrorBoundary>
             </div>
-          ) : null}
-
-          {/* WCAG 2.2.2 Pause/Play control (label swaps without aria-pressed) */}
-          {shouldRender3D && sceneReady ? (
-            <button
-              type="button"
-              className={styles.motionControl}
-              onClick={() => setMotionPaused((prev) => !prev)}
-            >
-              {motionPaused ? (
-                <>
-                  <Play size={13} aria-hidden="true" />
-                  <span>Play motion</span>
-                </>
-              ) : (
-                <>
-                  <Pause size={13} aria-hidden="true" />
-                  <span>Pause motion</span>
-                </>
-              )}
-            </button>
           ) : null}
         </div>
       </Container>
