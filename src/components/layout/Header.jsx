@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Briefcase,
   Cpu,
+  HelpCircle,
   Home,
   Info,
   Layers,
@@ -30,6 +31,7 @@ const MOBILE_MORE_LINKS = [
   { label: 'Projects', path: '/projects', icon: Briefcase },
   { label: 'Capabilities', path: '/capabilities', icon: Cpu },
   { label: 'Our Team', path: '/team', icon: Users },
+  { label: 'FAQ', path: '/faq', icon: HelpCircle },
 ];
 
 export function Header() {

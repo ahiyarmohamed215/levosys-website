@@ -18,6 +18,9 @@ import { Button } from '../components/common/Button';
 import { Reveal } from '../components/common/Reveal';
 import { ContactCtaBand } from '../components/common/ContactCtaBand';
 import { HeroSection } from '../components/hero/HeroSection';
+import { TechMarquee } from '../components/home/TechMarquee';
+import { LiveGuideSection } from '../components/home/LiveGuideSection';
+import { TestimonialsSection } from '../components/home/TestimonialsSection';
 import { ServiceCard } from '../components/services/ServiceCard';
 import { ProjectCard } from '../components/projects/ProjectCard';
 import { TeamCard } from '../components/team/TeamCard';
@@ -45,6 +48,8 @@ export function HomePage() {
       <PageMeta isHome />
 
       <HeroSection />
+
+      <TechMarquee />
 
       {/* Company statement & target customers */}
       <section className="section surface-white">
@@ -206,8 +211,14 @@ export function HomePage() {
         </Container>
       </section>
 
+      {/* Interactive conversational guide speaking directly to the visitor */}
+      <LiveGuideSection />
+
+      {/* Verified client reviews (once approved) or honest Q&A trust cards */}
+      <TestimonialsSection />
+
       {/* Team teaser */}
-      <section className="section surface-mist">
+      <section className="section surface-white">
         <Container>
           <Reveal>
             <SectionHeader
@@ -233,7 +244,7 @@ export function HomePage() {
         </Container>
       </section>
 
-      <ContactCtaBand />
+      <ContactCtaBand mistBackground />
     </>
   );
 }

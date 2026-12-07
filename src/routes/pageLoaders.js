@@ -20,6 +20,12 @@ export const loadTeamPage = () =>
   import('../pages/TeamPage').then((m) => ({ default: m.TeamPage }));
 export const loadContactPage = () =>
   import('../pages/ContactPage').then((m) => ({ default: m.ContactPage }));
+export const loadFaqPage = () =>
+  import('../pages/FaqPage').then((m) => ({ default: m.FaqPage }));
+export const loadPrivacyPage = () =>
+  import('../pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }));
+export const loadTermsPage = () =>
+  import('../pages/TermsPage').then((m) => ({ default: m.TermsPage }));
 export const loadNotFoundPage = () =>
   import('../pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }));
 
@@ -63,6 +69,9 @@ export function preloadAllPages(onProgress) {
     loadProjectDetailPage,
     loadTeamPage,
     loadContactPage,
+    loadFaqPage,
+    loadPrivacyPage,
+    loadTermsPage,
     loadNotFoundPage,
   ];
 

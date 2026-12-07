@@ -5,12 +5,15 @@ import {
   loadAboutPage,
   loadCapabilitiesPage,
   loadContactPage,
+  loadFaqPage,
   loadHomePage,
   loadNotFoundPage,
+  loadPrivacyPage,
   loadProjectDetailPage,
   loadProjectsPage,
   loadServicesPage,
   loadTeamPage,
+  loadTermsPage,
 } from './pageLoaders';
 
 const HomePage = lazy(loadHomePage);
@@ -21,6 +24,9 @@ const ProjectsPage = lazy(loadProjectsPage);
 const ProjectDetailPage = lazy(loadProjectDetailPage);
 const TeamPage = lazy(loadTeamPage);
 const ContactPage = lazy(loadContactPage);
+const FaqPage = lazy(loadFaqPage);
+const PrivacyPage = lazy(loadPrivacyPage);
+const TermsPage = lazy(loadTermsPage);
 const NotFoundPage = lazy(loadNotFoundPage);
 
 function RouteFallback() {
@@ -49,6 +55,9 @@ export function AppRoutes() {
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

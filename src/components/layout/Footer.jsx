@@ -32,6 +32,11 @@ export function Footer() {
                 </li>
               ))}
               <li>
+                <Link to="/faq" className={styles.footerLink}>
+                  FAQ
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className={styles.footerLink}>
                   Contact
                 </Link>
@@ -97,20 +102,28 @@ export function Footer() {
 
         <div className={styles.bottom}>
           <p>&copy; {year} {brand.name}. All rights reserved.</p>
-          <p>
+          <nav className={styles.legalLinks} aria-label="Legal">
+            <Link to="/privacy" className={styles.domainLink}>
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link to="/terms" className={styles.domainLink}>
+              Terms &amp; Conditions
+            </Link>
             {contact.domainVerified ? (
-              <a
-                href={`https://${contact.domain}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.domainLink}
-              >
-                {contact.domain}
-              </a>
-            ) : (
-              'Websites · ERP · POS · Mobile · Desktop · Custom Software'
-            )}
-          </p>
+              <>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={`https://${contact.domain}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.domainLink}
+                >
+                  {contact.domain}
+                </a>
+              </>
+            ) : null}
+          </nav>
         </div>
       </Container>
     </footer>

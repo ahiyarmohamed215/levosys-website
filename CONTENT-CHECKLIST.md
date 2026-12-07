@@ -18,7 +18,8 @@ Track every pending asset, approval, and verification item below before publishi
 
 - [ ] **Final review of core messaging:** Confirm polished copy across Home, About, Services, Capabilities, Team, and Contact aligns with Levosys voice (core statement preserved verbatim: *"We help businesses grow and operate smarter, faster and better through technology."*).
 - [ ] **Mission, vision & values (optional — About page):** Populate `siteContent.about.mission`, `vision`, and `values` in `src/data/siteContent.js` only if Levosys approves statements. Currently omitted from the UI.
-- [ ] **Confirmed technology stack (Capabilities page):** Populate the `items` arrays in `src/data/capabilities.js` (`web-platforms`, `backend-data`, `mobile-desktop`, `hosting-delivery`) with verified technologies and tools only.
+- [ ] **Confirmed technology stack (Capabilities page & Home marquee):** Populate `src/data/capabilities.js` and expand `src/data/marquee.js` with additional verified backend, database, mobile, or hosting technologies approved by Levosys.
+- [ ] **Verified client reviews (optional — Home page):** Add genuine, permission-approved quotes from real clients (e.g. AutoNest, Intense Clothing, BookLocate, Salty Waves Weligama, Bajaj House Weligama) inside `src/data/testimonials.js` with `isVerified: true`. Never publish fabricated reviews or fake ratings.
 
 ---
 
@@ -66,4 +67,6 @@ Edit `src/data/projects.js` and place approved screenshots in `src/assets/projec
 - [ ] **Social links & office address (optional):** Currently none supplied and intentionally omitted. Supply only links/locations meant to be public.
 - [x] **WhatsApp enquiry form:** Quick validated brief added on `/contact` opening pre-filled messages directly via `https://wa.me/94786055054?text=...` (with copy & `mailto:` fallbacks, no backend or secret keys required).
 - [ ] *(Optional)* Decide later if you also want an automated server/API email form delivery provider.
+- [ ] **Review Privacy Policy (`/privacy`) & Terms & Conditions (`/terms`):** Confirm `legalMeta` details in `src/data/legal.js` (formal entity name/registration status, governing law, `lastUpdated` date), obtain legal review if required (e.g. Sri Lanka PDPA), and flip `isDraftNoticeVisible: false` once approved.
+- [ ] **Review FAQ answers (`/faq`):** Confirm wording in `src/data/faq.js` (especially support/response timing expectations) matches your real team policy.
 - [ ] **Hosting & HTTPS setup:** Confirm static hosting provider (Cloudflare Pages, Netlify, Vercel, or custom server), configure SPA fallback routing (`index.html`), and verify SSL/HTTPS before launch.

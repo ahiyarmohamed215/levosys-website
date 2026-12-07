@@ -163,9 +163,19 @@
   }
 }
 
+.legalLinks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .domainLink {
   color: var(--color-on-dark-secondary);
   text-decoration: none;
+  min-block-size: 2rem;
+  display: inline-flex;
+  align-items: center;
 }
 
 .domainLink:hover {

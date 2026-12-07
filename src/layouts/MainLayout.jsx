@@ -3,6 +3,7 @@ import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { ScrollToTop } from '../components/common/ScrollToTop';
 import { ScrollProgress } from '../components/common/ScrollProgress';
+import { LiveAssistantPill } from '../components/common/LiveAssistantPill';
 import styles from './MainLayout.module.css';
 
 export function MainLayout() {
@@ -22,6 +23,7 @@ export function MainLayout() {
         </div>
       </main>
       <Footer />
+      <LiveAssistantPill />
     </div>
   );
 }
