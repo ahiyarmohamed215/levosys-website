@@ -94,7 +94,7 @@ export const conversationOptions = [
     prompt: 'I have a custom business problem',
     replyHeading: 'Tell us the bottleneck—we’ll help shape the right solution.',
     replyBody:
-      'You don’t need a technical spec before reaching out. Share how things work today and what you want to improve, and our three-person team will map out practical options with you.',
+      'You don’t need a technical spec before reaching out. Share how things work today and what you want to improve, and our team will map out practical options with you.',
     servicePath: '/services#custom-software',
     serviceLabel: 'Explore Custom Software',
     relatedProject: null,
@@ -132,7 +132,7 @@ export const routeGreetings = {
   },
   '/team': {
     eyebrow: 'Direct access',
-    message: 'Message us directly—you’ll speak straight with our team of three.',
+    message: 'Message us directly—you’ll speak straight with our team.',
     ctaLabel: 'Message the team',
   },
   '/faq': {

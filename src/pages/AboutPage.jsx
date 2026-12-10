@@ -70,7 +70,7 @@ export function AboutPage() {
                   <ArrowRight size={16} aria-hidden="true" />
                 </Button>
                 <Button to="/team" variant="secondary">
-                  <span>How our 3-person team works</span>
+                  <span>How our team works</span>
                 </Button>
               </div>
             </Reveal>

@@ -125,7 +125,7 @@ export const siteContent = {
           'We start inside your real workflow, strip away unnecessary complexity, and build technology your team can actually rely on.',
         body: [
           'Every project starts with a conversation—not a rigid package. We map how your operation runs right now, identify where existing tools or manual steps slow people down, and define a focused, practical solution.',
-          'Because we work as a tight three-person team, there is no translation gap between the people hearing your problem and the people designing, building, and refining your solution. The result is straightforward, maintainable software made for faster, calmer daily operations.',
+          'Because we work as one closely connected team, there is no translation gap between the people hearing your problem and the people designing, building, and refining your solution. The result is straightforward, maintainable software made for faster, calmer daily operations.',
         ],
       },
     ],
@@ -175,9 +175,9 @@ export const siteContent = {
       },
       {
         index: '04',
-        title: 'Direct three-person partnership',
+        title: 'Direct team partnership',
         description:
-          'Clients work directly with the three people planning, designing, engineering, and refining the product from day one.',
+          'Clients work directly with the team planning, designing, engineering, and refining the product from day one.',
         accent: 'amber',
       },
     ],
@@ -189,7 +189,7 @@ export const siteContent = {
       'Business-first thinking — understand the real workflow before choosing the technology.',
       'Practical simplicity — build clean, dependable tools that teams can operate comfortably every day.',
       'Built to adapt — design modular, scalable systems that adjust cleanly as needs grow.',
-      'Direct, honest partnership — work straight with our three-person team, with clear scope and no empty promises.',
+      'Direct, honest partnership — work straight with our team, with clear scope and no empty promises.',
     ],
   },
 

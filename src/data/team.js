@@ -11,10 +11,10 @@
 export const teamOverview = {
   headcount: 3,
   eyebrow: 'Our Team',
-  headline: 'Three minds. One unified team.',
-  lead: 'Levosys is intentionally built as a focused team of three—combining business clarity, modern engineering, and hands-on delivery without agency layers.',
+  headline: 'One focused, unified team.',
+  lead: 'Levosys operates as one unified, hands-on team—combining business clarity, modern engineering, and dependable delivery without agency layers.',
   privacyNote:
-    'We choose to present ourselves through the work we do together rather than personal photos or profiles. When you reach out, you speak straight to the three people building your solution.',
+    'We choose to present ourselves through the work we do together rather than personal photos or profiles. When you reach out, you speak straight to the team building your solution.',
   collectiveTraits: [
     {
       index: '01',
@@ -46,7 +46,7 @@ export const teamMembers = [
     slotNumber: '01',
     isPublished: false,
     // Shared collective pillar presented cleanly without personal names or photos
-    pillarTag: 'Member 01 · 1 of 3',
+    pillarTag: 'Pillar 01 · Discovery',
     focusTitle: 'Strategy & Business Discovery',
     focusStatement:
       'Turning messy everyday business friction into clear, structured software requirements.',
@@ -70,7 +70,7 @@ export const teamMembers = [
     id: 'team-member-2',
     slotNumber: '02',
     isPublished: false,
-    pillarTag: 'Member 02 · 1 of 3',
+    pillarTag: 'Pillar 02 · Engineering',
     focusTitle: 'Architecture & Engineering',
     focusStatement:
       'Building scalable, adaptable systems designed to evolve as your business grows.',
@@ -93,7 +93,7 @@ export const teamMembers = [
     id: 'team-member-3',
     slotNumber: '03',
     isPublished: false,
-    pillarTag: 'Member 03 · 1 of 3',
+    pillarTag: 'Pillar 03 · Delivery',
     focusTitle: 'Experience & Delivery',
     focusStatement:
       'Crafting modern, approachable interfaces that teams and customers enjoy using every day.',

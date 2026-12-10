@@ -20,7 +20,7 @@ export function TeamPage() {
     <>
       <PageMeta
         title="Our Team"
-        description="Three minds working as one focused team behind Levosys — uniting business discovery, scalable engineering, and hands-on delivery."
+        description="Meet how the Levosys team works together — uniting business discovery, scalable engineering, and hands-on delivery."
       />
 
       <section className="page-hero-band" data-theme="dark">
@@ -46,9 +46,9 @@ export function TeamPage() {
         <Container>
           <Reveal>
             <SectionHeader
-              eyebrow="How the three of us collaborate"
+              eyebrow="How our team collaborates"
               title="Known by the work we build together."
-              description="Across every project, our three-person collective covers discovery, engineering, and delivery side by side."
+              description="Across every project, our team works side by side across discovery, engineering, and delivery."
             />
           </Reveal>
 
@@ -109,7 +109,7 @@ export function TeamPage() {
         </Container>
       </section>
 
-      <ContactCtaBand heading="Speak straight to the three people building your system." />
+      <ContactCtaBand heading="Speak straight to the team building your system." />
     </>
   );
 }

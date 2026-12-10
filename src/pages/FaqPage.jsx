@@ -237,7 +237,7 @@ export function FaqPage() {
                 <p className={styles.askDesc}>
                   Type your question below and send it straight to our WhatsApp (
                   {siteContent.contact.whatsappDisplay}). You’ll speak directly with our
-                  three-person team.
+                  team.
                 </p>
               </div>
               <form className={styles.askForm} onSubmit={handleAskSubmit}>

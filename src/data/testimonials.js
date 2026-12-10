@@ -56,7 +56,7 @@ export const clientPromises = [
     question:
       '“If there is an issue or a change is needed, how fast will you respond and fix it?”',
     answer:
-      'No corporate ticket queues. You message or call our three-person team directly on WhatsApp or phone—urgent issues are prioritised promptly, and clear support terms are agreed in writing per project.',
+      'No corporate ticket queues. You message or call our team directly on WhatsApp or phone—urgent issues are prioritised promptly, and clear support terms are agreed in writing per project.',
     accent: 'indigo',
     faqId: 'response-and-fix-speed',
   },
