@@ -54,5 +54,5 @@ Public display and URLs approved by the owner (`publicationApprovalPending: fals
 - [x] **Social links:** Added TikTok, Facebook, Instagram, and LinkedIn icon buttons in Footer.
 - [x] **WhatsApp enquiry form:** Quick validated brief on `/contact` opening pre-filled messages via `https://wa.me/94786055054?text=...` (with copy & `mailto:` fallbacks).
 - [x] **Legal entity & Terms updates:** Confirmed entity name stays `Levosys`, removed governing-law clause from `/terms`, added `saltywavesweligama.com` to portfolio link note, and updated `lastUpdated` to `10 December 2026` in `src/data/legal.js`.
-- [ ] **Draft info banner on `/privacy` & `/terms`:** Awaiting owner decision on hiding `legalMeta.isDraftNoticeVisible` (`src/data/legal.js`) after reading what the banner states.
+- [x] **Draft info banner on `/privacy` & `/terms`:** Hidden on both pages (`legalMeta.isDraftNoticeVisible: false` in `src/data/legal.js`).
 - [x] **Hosting, HTTPS & SPA fallback routing:** Deployed on Vercel with `vercel.json` rewriting routes to `/index.html`.

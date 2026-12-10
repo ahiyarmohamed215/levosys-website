@@ -9,7 +9,7 @@
 
 export const legalMeta = {
   lastUpdated: '10 December 2026',
-  isDraftNoticeVisible: true,
+  isDraftNoticeVisible: false,
   draftNotice:
     'Plain-English policy aligned with the current static Levosys website. Formal entity registration details should be reviewed and confirmed by Levosys before relying on it as legal counsel.',
   entityName: 'Levosys',
