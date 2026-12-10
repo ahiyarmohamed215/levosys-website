@@ -225,20 +225,20 @@
 }
 
 .coreMessage {
-  font-size: clamp(1.1rem, 1rem + 0.55vw, 1.32rem);
+  font-size: clamp(0.96rem, 0.9rem + 0.3vw, 1.12rem);
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.52;
   color: var(--color-brand-ice);
-  max-inline-size: 35rem;
+  max-inline-size: 34rem;
   border-inline-start: 3px solid var(--color-accent-cyan-bright);
-  padding-inline-start: 1.05rem;
+  padding-inline-start: 0.95rem;
 }
 
 .supporting {
-  font-size: 0.98rem;
+  font-size: 0.9rem;
   line-height: var(--leading-normal);
   color: var(--color-on-dark-secondary);
-  max-inline-size: 35rem;
+  max-inline-size: 34rem;
 }
 
 .actions {

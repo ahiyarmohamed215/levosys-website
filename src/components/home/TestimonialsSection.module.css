@@ -110,21 +110,21 @@
 
 .question {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.02rem;
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.35;
   color: var(--color-ink-primary);
 }
 
 .quote {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 0.9rem;
   line-height: 1.62;
   color: var(--color-ink-primary);
 }
 
 .answer {
-  font-size: 0.94rem;
+  font-size: 0.875rem;
   line-height: var(--leading-normal);
   color: var(--color-ink-secondary);
 }

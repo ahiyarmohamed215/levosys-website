@@ -36,10 +36,10 @@
 }
 
 .heroLead {
-  font-size: clamp(1.05rem, 0.96rem + 0.45vw, 1.24rem);
+  font-size: clamp(0.94rem, 0.89rem + 0.26vw, 1.06rem);
   line-height: 1.58;
   color: var(--color-on-dark-secondary);
-  max-inline-size: 42rem;
+  max-inline-size: 40rem;
 }
 
 .heroActions {
@@ -80,7 +80,7 @@
 }
 
 .proseParagraph {
-  font-size: 1.02rem;
+  font-size: 0.925rem;
   line-height: var(--leading-relaxed);
   color: var(--color-ink-secondary);
 }
@@ -177,7 +177,7 @@
 
 .chapterNumber {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem);
+  font-size: clamp(2rem, 1.65rem + 1.4vw, 2.75rem);
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.04em;
@@ -214,9 +214,9 @@
   background-color: var(--color-surface-mist);
   border-inline-start: 3px solid var(--card-tone, var(--color-brand-primary));
   font-family: var(--font-display);
-  font-size: clamp(0.98rem, 0.92rem + 0.3vw, 1.1rem);
+  font-size: clamp(0.9rem, 0.86rem + 0.2vw, 0.98rem);
   font-weight: 600;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--color-navy-900);
 }
 
@@ -690,13 +690,13 @@
 }
 
 .infoTitle {
-  font-size: 1.18rem;
+  font-size: 1.05rem;
   line-height: var(--leading-snug);
   color: var(--color-ink-primary);
 }
 
 .infoDesc {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   line-height: var(--leading-normal);
   color: var(--color-ink-secondary);
 }
@@ -995,7 +995,7 @@
 }
 
 .detailHeading {
-  font-size: 1.35rem;
+  font-size: 1.16rem;
   color: var(--color-ink-primary);
 }
 
@@ -1042,7 +1042,7 @@
 
 .contactValue {
   font-family: var(--font-display);
-  font-size: clamp(1.08rem, 0.98rem + 0.35vw, 1.24rem);
+  font-size: clamp(0.95rem, 0.9rem + 0.22vw, 1.06rem);
   font-weight: 700;
   color: var(--color-ink-primary);
   word-break: break-word;
@@ -1134,7 +1134,7 @@
 
 .notFoundCode {
   font-family: var(--font-display);
-  font-size: clamp(4.5rem, 3rem + 8vw, 8.5rem);
+  font-size: clamp(3.6rem, 2.5rem + 5.8vw, 6.2rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.04em;

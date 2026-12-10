@@ -4,13 +4,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  min-block-size: 2.85rem;
-  padding-inline: 1.35rem;
-  padding-block: 0.65rem;
+  min-block-size: 2.6rem;
+  padding-inline: 1.18rem;
+  padding-block: 0.55rem;
   border-radius: var(--radius-md);
   border: 1.5px solid transparent;
   font-family: var(--font-display);
-  font-size: 0.9375rem;
+  font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.15;
   text-decoration: none;
@@ -73,15 +73,15 @@
 }
 
 .sm {
-  min-block-size: 2.5rem;
-  padding-inline: 1rem;
-  font-size: 0.875rem;
+  min-block-size: 2.3rem;
+  padding-inline: 0.92rem;
+  font-size: 0.81rem;
 }
 
 .lg {
-  min-block-size: 3.15rem;
-  padding-inline: 1.65rem;
-  font-size: 1rem;
+  min-block-size: 2.85rem;
+  padding-inline: 1.42rem;
+  font-size: 0.91rem;
 }
 
 /* Variants on light surfaces */

@@ -346,7 +346,7 @@
 
 .emblemTitle {
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1rem + 0.65vw, 1.5rem);
+  font-size: clamp(1rem, 0.92rem + 0.45vw, 1.24rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.12;
@@ -354,12 +354,12 @@
 }
 
 .tall .emblemTitle {
-  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.35rem);
+  font-size: clamp(1.25rem, 1.05rem + 1vw, 1.85rem);
 }
 
 .emblemSub {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: rgba(232, 242, 252, 0.9);
   margin-block-start: 0.15rem;
