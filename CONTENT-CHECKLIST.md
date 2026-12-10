@@ -9,7 +9,7 @@ Track every pending asset, approval, and verification item below. No fabricated 
 - [x] **Logo (approved as-is for launch):** Using the uploaded square raster monogram (`src/assets/brand/levosys-logo.jpg`, `1024 × 1001`). *(Optional future upgrade: add a transparent `.svg`/`.png` if ever produced.)*
 - [x] **Brand colour palette (approved as-is):** Palette tokens in `src/styles/tokens.css` derived from the uploaded LS logo plus supporting accents.
 - [x] **Favicon (`public/favicon.svg`):** Approved as-is for launch.
-- [x] **3D Hero scene & fallback (approved as-is):** Modular desktop 3D hero (`src/components/hero/HeroScene3D.jsx` and `HeroFallback.jsx`); hidden and unmounted on mobile viewports (`< 60rem`).
+- [x] **3D Hero scene & fallback (approved as-is):** Modular hero (`src/components/hero/HeroScene3D.jsx` and `HeroFallback.jsx`) rendering the interactive Three.js WebGL scene on desktop (`>= 60rem`) and the crisp isometric 3D SVG inside a minimalist full-window (`100dvh`) mobile hero (`< 60rem`).
 - [ ] *(Optional future upgrade)* **Open Graph social share image (`og:image`):** Add a custom `1200 × 630` preview image in `public/` and reference it in `index.html` if you want a custom graphic when sharing links.
 
 ---

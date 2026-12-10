@@ -254,16 +254,6 @@
   padding-block-start: 0.25rem;
 }
 
-@media (max-width: 28rem) {
-  .actions {
-    inline-size: 100%;
-  }
-
-  .actions > * {
-    inline-size: 100%;
-  }
-}
-
 /* Small service chip strip: shown on desktop, hidden on mobile for a cleaner hero */
 .serviceStrip {
   display: none;
@@ -295,24 +285,223 @@
   white-space: nowrap;
 }
 
-/* Visual 3D stage column: desktop only (hidden on mobile viewports) */
+/* Visual 3D stage column (lightweight isometric 3D SVG on mobile, interactive WebGL on desktop) */
 .visualCol {
-  display: none;
   position: relative;
-  inline-size: 100%;
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 21rem);
   min-inline-size: 0;
   max-inline-size: 100%;
-  aspect-ratio: 4 / 3.45;
-  min-block-size: 17.5rem;
-  max-block-size: 36rem;
-  place-items: center;
+  block-size: clamp(9.5rem, 23.5dvh, 14.5rem);
+  margin-inline: auto;
 }
 
 @media (min-width: 60rem) {
   .visualCol {
-    display: grid;
+    inline-size: 100%;
+    block-size: auto;
     aspect-ratio: 1 / 0.94;
     min-block-size: 29rem;
+    max-block-size: 36rem;
+    margin-inline: 0;
+  }
+}
+
+/* Mobile & portrait-tablet full-window minimalist framing (< 60rem); desktop stays untouched */
+@media (max-width: 59.999rem) {
+  .hero {
+    min-block-size: 100svh;
+    min-block-size: 100dvh;
+    align-items: center;
+    align-items: safe center;
+    padding-block-start: calc(
+      var(--header-height) + env(safe-area-inset-top, 0px) + clamp(0.25rem, 1.4dvh, 1.25rem)
+    );
+    padding-block-end: calc(
+      var(--mobile-dock-clearance) + env(safe-area-inset-bottom, 0px) + clamp(2.4rem, 4dvh, 3.25rem)
+    );
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+
+  .gridOverlay {
+    background-size: 3.5rem 3.5rem;
+    mask-image: radial-gradient(ellipse 88% 72% at 50% 34%, #000 24%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 34%, #000 24%, transparent 100%);
+  }
+
+  /* Center soft radial depth aura cleanly behind the mobile 3D graphic */
+  .ambientGlow {
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    inset-block-start: 6%;
+    translate: -50% 0;
+    inline-size: min(92vw, 25rem);
+    opacity: 0.85;
+  }
+
+  .inner {
+    inline-size: 100%;
+    gap: clamp(0.65rem, 1.8dvh, 1.45rem);
+    justify-items: center;
+  }
+
+  .visualCol {
+    order: -1;
+  }
+
+  .copyCol {
+    inline-size: 100%;
+    max-inline-size: 30rem;
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+    gap: clamp(0.62rem, 1.45dvh, 1.05rem);
+  }
+
+  .eyebrowPill {
+    justify-content: center;
+    padding: 0.3rem 0.72rem;
+    font-size: clamp(0.58rem, 2.2vw, 0.7rem);
+    letter-spacing: 0.055em;
+  }
+
+  .headline {
+    font-size: clamp(1.78rem, 1.2rem + 3vw, 2.55rem);
+    line-height: 1.07;
+    max-inline-size: 15ch;
+  }
+
+  .coreMessage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.5rem, 1.1dvh, 0.75rem);
+    border-inline-start: none;
+    padding-inline-start: 0;
+    max-inline-size: 33ch;
+    font-size: clamp(0.9rem, 0.84rem + 0.32vw, 1.04rem);
+    line-height: 1.48;
+    color: var(--color-on-dark-secondary);
+  }
+
+  .coreMessage::before {
+    content: '';
+    inline-size: 2.25rem;
+    block-size: 2px;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-slash-line);
+    opacity: 0.85;
+  }
+
+  .actions {
+    justify-content: center;
+    gap: 0.65rem;
+    padding-block-start: clamp(0.35rem, 1.1dvh, 0.7rem);
+  }
+}
+
+/* Hide longer paragraph on phones so the hero stays clean, airy, and single-screen */
+@media (max-width: 47.999rem) {
+  .supporting {
+    display: none;
+  }
+}
+
+/* Portrait tablet breathing room */
+@media (min-width: 40rem) and (max-width: 59.999rem) {
+  .visualCol {
+    inline-size: min(100%, 26rem);
+    block-size: clamp(12rem, 26dvh, 17.5rem);
+  }
+
+  .copyCol {
+    max-inline-size: 36rem;
+  }
+
+  .supporting {
+    max-inline-size: 46ch;
+    font-size: 0.89rem;
+  }
+}
+
+/* Symmetrical 1-primary + 2-secondary button grid on mobile phones */
+@media (max-width: 34rem) {
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    inline-size: 100%;
+    max-inline-size: 23.5rem;
+  }
+
+  .actions > * {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding-inline: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .actions > :first-child {
+    grid-column: 1 / -1;
+    min-block-size: 3rem;
+    font-size: 0.92rem;
+  }
+
+  .actions > :last-child {
+    border: 1.5px solid var(--color-border-dark-strong);
+    background-color: rgba(189, 211, 234, 0.08);
+  }
+}
+
+/* Compact-height phones (e.g. 375x667) — keep graphic, copy, and CTAs comfortably inside 100dvh */
+@media (max-width: 59.999rem) and (max-height: 46rem) {
+  .hero {
+    padding-block-start: calc(max(0.75rem, env(safe-area-inset-top, 0px)) + 4.05rem);
+    padding-block-end: calc(var(--mobile-dock-clearance) + env(safe-area-inset-bottom, 0px) + 2rem);
+  }
+
+  .visualCol {
+    block-size: clamp(7rem, 19.5dvh, 9.5rem);
+  }
+
+  .inner {
+    gap: 0.45rem;
+  }
+
+  .copyCol {
+    gap: 0.48rem;
+  }
+
+  .headline {
+    font-size: clamp(1.58rem, 1.12rem + 2.5vw, 2.05rem);
+  }
+
+  .coreMessage {
+    font-size: 0.86rem;
+    line-height: 1.4;
+    gap: 0.38rem;
+  }
+
+  .actions {
+    gap: 0.5rem;
+    padding-block-start: 0.2rem;
+  }
+
+  .actions > * {
+    min-block-size: 2.5rem;
+    font-size: 0.82rem;
+  }
+
+  .actions > :first-child {
+    min-block-size: 2.75rem;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 21rem) {
+  .actions {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
