@@ -37,7 +37,8 @@ function shouldPreload3D() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   if (
     typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    (!window.matchMedia('(min-width: 60rem)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   ) {
     return false;
   }

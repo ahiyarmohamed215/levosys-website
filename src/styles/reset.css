@@ -7,7 +7,7 @@
 
 html {
   /* Mobile-first percentage root scale (respects user browser zoom & font preferences) */
-  font-size: 85%;
+  font-size: 92%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overflow-x: clip;
@@ -17,13 +17,13 @@ html {
 
 @media (min-width: 40rem) {
   html {
-    font-size: 89.5%;
+    font-size: 94.5%;
   }
 }
 
 @media (min-width: 62rem) {
   html {
-    font-size: 93.75%;
+    font-size: 96.25%;
     scroll-padding-bottom: 1.5rem;
   }
 }

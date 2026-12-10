@@ -92,17 +92,17 @@
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Fluid Type Scale (compact on mobile, refined & balanced on desktop) */
-  --text-xs: 0.72rem;
-  --text-sm: 0.84rem;
-  --text-base: 0.92rem;
-  --text-md: 0.94rem;
-  --text-lg: clamp(0.89rem, 0.85rem + 0.24vw, 1.04rem);
-  --text-xl: clamp(0.98rem, 0.9rem + 0.4vw, 1.24rem);
-  --text-2xl: clamp(1.12rem, 0.98rem + 0.68vw, 1.56rem);
-  --text-3xl: clamp(1.28rem, 1.06rem + 1.15vw, 2.08rem);
-  --text-4xl: clamp(1.46rem, 1.12rem + 1.75vw, 2.68rem);
-  --text-hero: clamp(1.58rem, 1.18rem + 2.05vw, 2.95rem);
+  /* Fluid Type Scale (comfortable on mobile, refined & balanced on desktop) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.87rem;
+  --text-base: 0.95rem;
+  --text-md: 0.98rem;
+  --text-lg: clamp(0.95rem, 0.91rem + 0.24vw, 1.07rem);
+  --text-xl: clamp(1.05rem, 0.97rem + 0.38vw, 1.27rem);
+  --text-2xl: clamp(1.2rem, 1.06rem + 0.65vw, 1.62rem);
+  --text-3xl: clamp(1.42rem, 1.18rem + 1.1vw, 2.18rem);
+  --text-4xl: clamp(1.64rem, 1.3rem + 1.65vw, 2.78rem);
+  --text-hero: clamp(1.86rem, 1.44rem + 1.98vw, 3.08rem);
 
   --leading-tight: 1.12;
   --leading-snug: 1.26;

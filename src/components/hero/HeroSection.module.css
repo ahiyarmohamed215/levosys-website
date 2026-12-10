@@ -1,14 +1,20 @@
 .hero {
   position: relative;
-  min-block-size: min(92svh, 54rem);
+  min-block-size: auto;
   display: flex;
   align-items: center;
-  padding-block-start: calc(var(--header-height) + clamp(2.25rem, 4vw, 3.75rem));
-  padding-block-end: clamp(3rem, 5vw, 4.75rem);
+  padding-block-start: calc(var(--header-height) + clamp(2rem, 4vw, 3.75rem));
+  padding-block-end: clamp(2.75rem, 5vw, 4.75rem);
   background: var(--gradient-dark-canvas);
   color: var(--color-on-dark-primary);
   overflow: clip;
   border-block-end: 1px solid rgba(189, 211, 234, 0.16);
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    min-block-size: min(92svh, 54rem);
+  }
 }
 
 /* Subtle architectural grid lines behind hero */
@@ -258,8 +264,9 @@
   }
 }
 
+/* Small service chip strip: shown on desktop, hidden on mobile for a cleaner hero */
 .serviceStrip {
-  display: flex;
+  display: none;
   flex-wrap: wrap;
   gap: 0.38rem;
   list-style: none;
@@ -267,6 +274,12 @@
   border-block-start: 1px solid rgba(189, 211, 234, 0.16);
   inline-size: 100%;
   max-inline-size: 100%;
+}
+
+@media (min-width: 60rem) {
+  .serviceStrip {
+    display: flex;
+  }
 }
 
 .serviceChip {
@@ -282,8 +295,9 @@
   white-space: nowrap;
 }
 
-/* Visual 3D stage column */
+/* Visual 3D stage column: desktop only (hidden on mobile viewports) */
 .visualCol {
+  display: none;
   position: relative;
   inline-size: 100%;
   min-inline-size: 0;
@@ -291,12 +305,12 @@
   aspect-ratio: 4 / 3.45;
   min-block-size: 17.5rem;
   max-block-size: 36rem;
-  display: grid;
   place-items: center;
 }
 
 @media (min-width: 60rem) {
   .visualCol {
+    display: grid;
     aspect-ratio: 1 / 0.94;
     min-block-size: 29rem;
   }

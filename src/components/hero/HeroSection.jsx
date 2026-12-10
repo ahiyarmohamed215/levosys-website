@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { siteContent } from '../../data/siteContent';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -11,6 +11,7 @@ import { loadHeroScene3D } from '../../routes/pageLoaders';
 import styles from './HeroSection.module.css';
 
 const HeroScene3D = lazy(loadHeroScene3D);
+const DESKTOP_HERO_QUERY = '(min-width: 60rem)';
 
 const SERVICE_TAGS = [
   'Websites',
@@ -24,8 +25,30 @@ const SERVICE_TAGS = [
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
   const webgl = useWebGLSupport();
+  const [isDesktopHero, setIsDesktopHero] = useState(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return false;
+    }
+    return window.matchMedia(DESKTOP_HERO_QUERY).matches;
+  });
   const [sceneFailed, setSceneFailed] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined;
+    }
+    const mediaQuery = window.matchMedia(DESKTOP_HERO_QUERY);
+    const handleChange = (event) => {
+      setIsDesktopHero(event.matches);
+      if (!event.matches) {
+        setSceneReady(false);
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
 
   const handleFallback = useCallback(() => {
     setSceneFailed(true);
@@ -37,7 +60,7 @@ export function HeroSection() {
   }, []);
 
   const shouldRender3D =
-    webgl.checked && webgl.supported && !prefersReducedMotion && !sceneFailed;
+    isDesktopHero && webgl.checked && webgl.supported && !prefersReducedMotion && !sceneFailed;
 
   return (
     <section className={styles.hero} data-theme="dark">
