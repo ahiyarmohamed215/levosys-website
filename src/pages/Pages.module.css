@@ -838,8 +838,32 @@
 }
 
 .slotPopulated {
+  position: relative;
   border-style: solid;
   border-color: var(--color-border-light);
+  overflow: hidden;
+  gap: 1rem;
+}
+
+.slotPopulated::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background-color: var(--card-tone, var(--color-brand-primary));
+}
+
+.slotHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.slotDesc {
+  font-size: 0.87rem;
+  color: var(--color-ink-secondary);
+  line-height: 1.5;
 }
 
 .slotNote {
@@ -1014,7 +1038,52 @@
   flex-direction: column;
   gap: 0.55rem;
   padding-inline-start: 1.25rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
   color: var(--color-ink-secondary);
+}
+
+.inlineMetaIcon {
+  display: inline-block;
+  vertical-align: -0.1em;
+}
+
+.hoursList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0;
+  padding-block-start: 0.25rem;
+}
+
+.hoursRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding-block-end: 0.5rem;
+  border-block-end: 1px solid var(--color-border-light);
+}
+
+.hoursRow:last-child {
+  padding-block-end: 0;
+  border-block-end: none;
+}
+
+.hoursDays {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.hoursTime {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink-primary);
+  line-height: 1.4;
 }
 
 /* Contact cards */

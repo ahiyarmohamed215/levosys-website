@@ -96,7 +96,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .track {
-    animation: levosys-marquee-scroll 34s linear infinite;
+    animation: levosys-marquee-scroll 115s linear infinite;
   }
 
   @keyframes levosys-marquee-scroll {

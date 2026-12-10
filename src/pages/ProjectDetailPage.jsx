@@ -147,6 +147,19 @@ export function ProjectDetailPage() {
                 </div>
               ) : null}
 
+              {hasExtendedCaseStudy && project.images.length === 0 && project.mediaNote ? (
+                <div className={styles.detailPlaceholderBox}>
+                  <h2 className={styles.infoTitle}>Screenshots &amp; Walkthrough</h2>
+                  <p className={styles.infoDesc}>{project.mediaNote}</p>
+                  <div style={{ marginBlockStart: '0.4rem' }}>
+                    <Button to="/contact" variant="secondary" size="sm">
+                      <span>Request on enquiry</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
+
               {!hasExtendedCaseStudy ? (
                 <div className={styles.detailPlaceholderBox}>
                   <h2 className={styles.infoTitle}>Extended Case Study</h2>
@@ -187,7 +200,7 @@ export function ProjectDetailPage() {
                 </div>
                 {project.publicUrl ? (
                   <div className={styles.metaItem}>
-                    <dt className={styles.metaTerm}>Supplied Website</dt>
+                    <dt className={styles.metaTerm}>Website</dt>
                     <dd className={styles.metaDesc}>
                       <a
                         href={project.publicUrl}
@@ -199,6 +212,11 @@ export function ProjectDetailPage() {
                         <ExternalLink size={13} aria-hidden="true" />
                       </a>
                     </dd>
+                  </div>
+                ) : project.accessNote ? (
+                  <div className={styles.metaItem}>
+                    <dt className={styles.metaTerm}>Access</dt>
+                    <dd className={styles.metaDesc}>{project.accessNote}</dd>
                   </div>
                 ) : null}
               </dl>

@@ -219,36 +219,51 @@ export function AboutPage() {
       {hasCultureStatements ? (
         <section className="section surface-mist">
           <Container>
-            <SectionHeader eyebrow="Direction" title="Mission, vision & values" />
+            <Reveal>
+              <SectionHeader
+                eyebrow="Direction"
+                title="Mission, vision & values"
+                description="The compass behind how we partner with businesses and build adaptable technology."
+              />
+            </Reveal>
             <div className="grid-3">
               {about.mission ? (
-                <article className={`${styles.infoCard} ${styles.toneCerulean}`}>
-                  <span className={styles.infoIndex}>Mission</span>
-                  <p className={styles.infoDesc}>{about.mission}</p>
-                </article>
+                <Reveal delay={0}>
+                  <article className={`${styles.infoCard} ${styles.toneCerulean}`}>
+                    <span className={styles.infoIndex}>01 · Purpose</span>
+                    <h3 className={styles.infoTitle}>Our Mission</h3>
+                    <p className={styles.infoDesc}>{about.mission}</p>
+                  </article>
+                </Reveal>
               ) : null}
               {about.vision ? (
-                <article className={`${styles.infoCard} ${styles.toneTeal}`}>
-                  <span className={styles.infoIndex}>Vision</span>
-                  <p className={styles.infoDesc}>{about.vision}</p>
-                </article>
+                <Reveal delay={60}>
+                  <article className={`${styles.infoCard} ${styles.toneTeal}`}>
+                    <span className={styles.infoIndex}>02 · Horizon</span>
+                    <h3 className={styles.infoTitle}>Our Vision</h3>
+                    <p className={styles.infoDesc}>{about.vision}</p>
+                  </article>
+                </Reveal>
               ) : null}
               {about.values.length > 0 ? (
-                <article className={`${styles.infoCard} ${styles.toneIndigo}`}>
-                  <span className={styles.infoIndex}>Values</span>
-                  <ul className={styles.outcomeList}>
-                    {about.values.map((val) => (
-                      <li key={val}>{val}</li>
-                    ))}
-                  </ul>
-                </article>
+                <Reveal delay={120}>
+                  <article className={`${styles.infoCard} ${styles.toneIndigo}`}>
+                    <span className={styles.infoIndex}>03 · Standards</span>
+                    <h3 className={styles.infoTitle}>Our Values</h3>
+                    <ul className={styles.outcomeList}>
+                      {about.values.map((val) => (
+                        <li key={val}>{val}</li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
               ) : null}
             </div>
           </Container>
         </section>
       ) : null}
 
-      <section className="section surface-mist">
+      <section className={`section ${hasCultureStatements ? 'surface-white' : 'surface-mist'}`}>
         <Container>
           <Reveal>
             <SectionHeader
@@ -276,7 +291,10 @@ export function AboutPage() {
         </Container>
       </section>
 
-      <ContactCtaBand heading="Ready to replace slow workarounds with something better?" />
+      <ContactCtaBand
+        mistBackground={hasCultureStatements}
+        heading="Ready to replace slow workarounds with something better?"
+      />
     </>
   );
 }

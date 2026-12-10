@@ -1,15 +1,24 @@
 import {
+  Box,
+  Cloud,
   Code2,
+  CreditCard,
+  Database,
+  GitBranch,
   Globe,
   Layers,
+  MessageSquare,
   Monitor,
+  Printer,
   ScanBarcode,
+  Server,
   Smartphone,
+  Webhook,
 } from 'lucide-react';
 import { marqueeItems } from '../../data/marquee';
 import styles from './TechMarquee.module.css';
 
-function BrandIcon({ id }) {
+function BrandIcon({ id, group }) {
   switch (id) {
     case 'react':
       return (
@@ -89,7 +98,34 @@ function BrandIcon({ id }) {
     case 'desktop':
       return <Monitor size={14} aria-hidden="true" />;
     default:
-      return <Code2 size={14} aria-hidden="true" />;
+      switch (group) {
+        case 'backend':
+          return <Server size={14} aria-hidden="true" />;
+        case 'database':
+          return <Database size={14} aria-hidden="true" />;
+        case 'mobile':
+          return <Smartphone size={14} aria-hidden="true" />;
+        case 'desktop':
+          return <Monitor size={14} aria-hidden="true" />;
+        case 'cloud':
+          return <Cloud size={14} aria-hidden="true" />;
+        case 'container':
+          return <Box size={14} aria-hidden="true" />;
+        case 'git':
+          return <GitBranch size={14} aria-hidden="true" />;
+        case 'api':
+          return <Webhook size={14} aria-hidden="true" />;
+        case 'payment':
+          return <CreditCard size={14} aria-hidden="true" />;
+        case 'messaging':
+          return <MessageSquare size={14} aria-hidden="true" />;
+        case 'printer':
+          return <Printer size={14} aria-hidden="true" />;
+        case 'barcode':
+          return <ScanBarcode size={14} aria-hidden="true" />;
+        default:
+          return <Code2 size={14} aria-hidden="true" />;
+      }
   }
 }
 
@@ -107,7 +143,7 @@ function MarqueeGroup({ hidden = false }) {
               item.kind === 'domain' ? styles.domainIcon : ''
             }`}
           >
-            <BrandIcon id={item.id} />
+            <BrandIcon id={item.id} group={item.group} />
           </span>
           <span>{item.label}</span>
         </li>

@@ -46,7 +46,7 @@ export const faqItems = [
       'If there is an issue or changes need to be made, how fast will you respond and fix it?',
     answer: [
       'Because Levosys is a focused three-person team, you never get stuck waiting inside slow corporate ticket queues or repeating your story to strangers. You reach the people who actually know and built your system directly via WhatsApp, phone, or email.',
-      'We respond promptly and prioritise urgent operational issues first. For small tweaks, changes can be reviewed and scheduled quickly; for larger new features, we share a clear timeline before starting. Exact ongoing support expectations are agreed clearly in writing for each project.',
+      'We respond promptly during our working hours (Mon–Thu & Sat: 9:00 AM – 11:00 PM; Friday: 9:00 AM – 11:00 AM & 2:00 PM – 11:00 PM; Sunday: closed) and prioritise urgent operational issues first. For small tweaks, changes can be reviewed and scheduled quickly; for larger new features, we share a clear timeline before starting. Exact ongoing support expectations are agreed clearly in writing for each project.',
     ],
   },
   {

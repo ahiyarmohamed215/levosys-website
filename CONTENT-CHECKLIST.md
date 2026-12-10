@@ -1,25 +1,25 @@
 # Levosys Website — Pre-Launch Content & Approval Checklist
 
-Track every pending asset, approval, and verification item below before publishing to production. No unverified facts, fabricated team profiles, unapproved screenshots, or ranking claims have been placed into the site.
+Track every pending asset, approval, and verification item below. No fabricated metrics, fictional team profiles, unapproved screenshots, fake client reviews, or ranking claims have been placed into the site.
 
 ---
 
 ## 1. Brand Assets & Visual Direction
 
-- [ ] **Official vector / transparent logo:** Currently using the uploaded square raster JPG (`src/assets/brand/levosys-logo.jpg`, `1024 × 1001`). Supply a vector `.svg` and/or transparent `.png` (plus a light-background variant, if available).
-- [ ] **Official brand colour reference:** Current palette tokens in `src/styles/tokens.css` are sampled directly from the uploaded JPG (`#06142F`, `#091E49`, `#0A1B47`, `#2676B5`, `#2A71B1`, `#3280BE`, `#81B3D8`, `#BDD3EA`, `#D0E2EE`, `#FEFEFE`) plus provisional supporting accents. Confirm or update with exact official hex values.
-- [ ] **Final favicon & app icons:** Replace provisional `public/favicon.svg` if an official vector monogram file is supplied, and optionally add `apple-touch-icon.png` (`180×180`).
-- [ ] **Open Graph social share image (`og:image`):** Create and add an approved `1200 × 630` preview image in `public/` and reference it in `index.html`.
-- [ ] **3D Hero sample / reference:** Upload the hero visual reference into `src/assets/hero-reference/` and approve final 3D scene composition, movement, and fallback in `src/components/hero/HeroScene3D.jsx` and `HeroFallback.jsx`.
+- [x] **Logo (approved as-is for launch):** Using the uploaded square raster monogram (`src/assets/brand/levosys-logo.jpg`, `1024 × 1001`). *(Optional future upgrade: add a transparent `.svg`/`.png` if ever produced.)*
+- [x] **Brand colour palette (approved as-is):** Palette tokens in `src/styles/tokens.css` derived from the uploaded LS logo plus supporting accents.
+- [x] **Favicon (`public/favicon.svg`):** Approved as-is for launch.
+- [x] **3D Hero scene & fallback (approved as-is):** Modular desktop 3D hero (`src/components/hero/HeroScene3D.jsx` and `HeroFallback.jsx`); hidden and unmounted on mobile viewports (`< 60rem`).
+- [ ] *(Optional future upgrade)* **Open Graph social share image (`og:image`):** Add a custom `1200 × 630` preview image in `public/` and reference it in `index.html` if you want a custom graphic when sharing links.
 
 ---
 
 ## 2. Company Copy & Capabilities
 
-- [ ] **Final review of core messaging:** Confirm polished copy across Home, About, Services, Capabilities, Team, and Contact aligns with Levosys voice (core statement preserved verbatim: *"We help businesses grow and operate smarter, faster and better through technology."*).
-- [ ] **Mission, vision & values (optional — About page):** Populate `siteContent.about.mission`, `vision`, and `values` in `src/data/siteContent.js` only if Levosys approves statements. Currently omitted from the UI.
-- [ ] **Confirmed technology stack (Capabilities page & Home marquee):** Populate `src/data/capabilities.js` and expand `src/data/marquee.js` with additional verified backend, database, mobile, or hosting technologies approved by Levosys.
-- [ ] **Verified client reviews (optional — Home page):** Add genuine, permission-approved quotes from real clients (e.g. AutoNest, Intense Clothing, BookLocate, Salty Waves Weligama, Bajaj House Weligama) inside `src/data/testimonials.js` with `isVerified: true`. Never publish fabricated reviews or fake ratings.
+- [x] **Core messaging:** Confirmed and preserved verbatim (*"We help businesses grow and operate smarter, faster and better through technology."*).
+- [x] **Mission, vision & values (About page):** Added to `siteContent.about` in `src/data/siteContent.js`, aligned with the Levosys About story.
+- [x] **Confirmed technology stack (Capabilities page & Home marquee):** Populated all 4 categories in `src/data/capabilities.js` and synchronised `src/data/marquee.js` with the owner-confirmed technologies.
+- [x] **Client reviews (Home page):** Confirmed no public client reviews for now (`verifiedTestimonials = []` in `src/data/testimonials.js`); the 4 honest customer Q&A cards remain active. *(Can be populated later only with genuine, permission-approved quotes.)*
 
 ---
 
@@ -33,41 +33,26 @@ Per owner direction, the three-person team is presented through three shared col
 
 ## 4. Project Portfolio Approvals & Extended Case Studies
 
-Edit `src/data/projects.js` and place approved screenshots in `src/assets/projects/`. Confirm **written client permission** where required before publishing client names, logos, or screenshots.
+Public display and URLs approved by the owner (`publicationApprovalPending: false` in `src/data/projects.js`). Screenshots are intentionally withheld from public pages and noted as **available upon enquiry**.
 
-- [ ] **AutoNest** (`slug: autonest`)
-  - [ ] Confirm permission to feature publicly.
-  - [ ] Verify `https://autonest.lk` is the intended live public URL.
-  - [ ] Optional: add approved `context`, `challenge`, `contribution`, `solution`, `technologies`, `images`, and `verifiedOutcomes`.
-- [ ] **Intense Clothing** (`slug: intense-clothing`)
-  - [ ] Confirm permission to feature publicly.
-  - [ ] Verify `https://intenseclothing.lk` is the intended live public URL.
-  - [ ] Optional: add approved extended case-study fields & screenshots.
-- [ ] **BookLocate** (`slug: booklocate`)
-  - [ ] Confirm permission to feature publicly.
-  - [ ] Verify `https://booklocate.lk` is the intended live public URL.
-  - [ ] Optional: add approved extended case-study fields & screenshots.
-- [ ] **Salty Waves Weligama** (`slug: salty-waves-weligama`)
-  - [ ] Confirm permission to feature publicly.
-  - [ ] Provide verified public URL (currently `null` — not guessed).
-  - [ ] Optional: add approved extended case-study fields & screenshots.
-- [ ] **Bajaj House Weligama** (`slug: bajaj-house-weligama`)
-  - [ ] Confirm exact company name, permission to feature publicly, and approved public wording.
-  - [ ] **Reminder:** Do **not** add market-leader or ranking claims (e.g. "leading distributor") unless backed by approved evidence.
-  - [ ] Provide public URL only if applicable (currently `null`).
-  - [ ] Optional: add approved, non-confidential ERP case-study fields & sanitised screenshots.
+- [x] **AutoNest** (`slug: autonest`) — Public display approved; URL verified: `https://autonest.lk`; owner-approved overview/challenge notes added.
+- [x] **Intense Clothing** (`slug: intense-clothing`) — Public display approved; URL verified: `https://intenseclothing.lk`; owner-approved overview/challenge notes added.
+- [x] **BookLocate** (`slug: booklocate`) — Public display approved; URL verified: `https://booklocate.lk`; owner-approved overview/challenge notes added.
+- [x] **Salty Waves Weligama** (`slug: salty-waves-weligama`) — Public display approved; URL added: `https://saltywavesweligama.com`; owner-approved overview/challenge notes added.
+- [x] **Bajaj House Weligama** (`slug: bajaj-house-weligama`) — Public display approved; marked as a **private internal ERP (no public URL)**; owner-approved non-confidential overview/challenge notes added *(no market-leader or ranking claims)*.
+- [ ] *(Optional future upgrade)* Add per-project `technologies`, verified numeric outcomes, or approved screenshots into `src/data/projects.js` and `src/assets/projects/` if desired later.
 
 ---
 
-## 5. Contact Information, Domain & Hosting
+## 5. Contact Information, Legal, Domain & Hosting
 
-- [x] **Verify domain spelling & ownership (`levosys.si`):** Confirmed live on Vercel (`domainVerified: true` in `src/data/siteContent.js`, dynamic `canonical` / `og:url` in `index.html` & `PageMeta.jsx`, plus `public/robots.txt` and `public/sitemap.xml`).
-- [ ] **Confirm active inbox:** Verify `levosys215@gmail.com` is monitored for incoming business enquiries.
-- [ ] **Confirm telephone & WhatsApp:** Verify `+94 78 605 5054` (`+94786055054` / `https://wa.me/94786055054`) accepts both voice calls and WhatsApp messages.
-- [x] **Office address:** Added `47/10, Borala Road, Weligama, Sri Lanka` in `src/data/siteContent.js` (displayed in the footer and Contact page; `levosys.si` hidden from visible UI while remaining active in SEO tags, `robots.txt`, and `sitemap.xml`).
-- [x] **Social links:** Added TikTok, Facebook, Instagram, and LinkedIn links in `src/data/siteContent.js` (rendered as icon buttons in the footer).
-- [x] **WhatsApp enquiry form:** Quick validated brief added on `/contact` opening pre-filled messages directly via `https://wa.me/94786055054?text=...` (with copy & `mailto:` fallbacks, no backend or secret keys required).
-- [ ] *(Optional)* Decide later if you also want an automated server/API email form delivery provider.
-- [ ] **Review Privacy Policy (`/privacy`) & Terms & Conditions (`/terms`):** Confirm `legalMeta` details in `src/data/legal.js` (formal entity name/registration status, governing law, `lastUpdated` date), obtain legal review if required (e.g. Sri Lanka PDPA), and flip `isDraftNoticeVisible: false` once approved.
-- [ ] **Review FAQ answers (`/faq`):** Confirm wording in `src/data/faq.js` (especially support/response timing expectations) matches your real team policy.
-- [ ] **Hosting & HTTPS setup:** Confirm static hosting provider (Cloudflare Pages, Netlify, Vercel, or custom server), configure SPA fallback routing (`index.html`), and verify SSL/HTTPS before launch.
+- [x] **Domain spelling & ownership (`levosys.si`):** Confirmed live on Vercel (`domainVerified: true` in `src/data/siteContent.js`, dynamic `canonical` / `og:url` in `index.html` & `PageMeta.jsx`, plus `public/robots.txt` and `public/sitemap.xml`).
+- [x] **Active email inbox:** Confirmed `levosys215@gmail.com` is active and monitored.
+- [x] **Active telephone & WhatsApp:** Confirmed `+94 78 605 5054` (`+94786055054` / `https://wa.me/94786055054`) accepts both calls and WhatsApp messages.
+- [x] **Office address:** Added `47/10, Borala Road, Weligama, Sri Lanka` in Footer and Contact page (`levosys.si` stays hidden from visible UI while active in SEO metadata).
+- [x] **Working hours:** Added Mon–Thu & Sat (`9:00 AM – 11:00 PM`), Friday (`9:00 AM – 11:00 AM & 2:00 PM – 11:00 PM`), Sunday (`Closed`) to Contact, Footer, and FAQ.
+- [x] **Social links:** Added TikTok, Facebook, Instagram, and LinkedIn icon buttons in Footer.
+- [x] **WhatsApp enquiry form:** Quick validated brief on `/contact` opening pre-filled messages via `https://wa.me/94786055054?text=...` (with copy & `mailto:` fallbacks).
+- [x] **Legal entity & Terms updates:** Confirmed entity name stays `Levosys`, removed governing-law clause from `/terms`, added `saltywavesweligama.com` to portfolio link note, and updated `lastUpdated` to `10 December 2026` in `src/data/legal.js`.
+- [ ] **Draft info banner on `/privacy` & `/terms`:** Awaiting owner decision on hiding `legalMeta.isDraftNoticeVisible` (`src/data/legal.js`) after reading what the banner states.
+- [x] **Hosting, HTTPS & SPA fallback routing:** Deployed on Vercel with `vercel.json` rewriting routes to `/index.html`.

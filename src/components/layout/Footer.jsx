@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { siteContent } from '../../data/siteContent';
 import { services } from '../../data/services';
 import { Container } from '../common/Container';
@@ -148,6 +148,20 @@ export function Footer() {
                   <div className={styles.addressItem}>
                     <MapPin size={16} className={styles.contactIcon} aria-hidden="true" />
                     <span>{contact.address}</span>
+                  </div>
+                </li>
+              ) : null}
+              {contact.businessHours?.length > 0 ? (
+                <li>
+                  <div className={styles.addressItem}>
+                    <Clock size={16} className={styles.contactIcon} aria-hidden="true" />
+                    <div className={styles.hoursBlock}>
+                      {contact.businessHours.map((slot) => (
+                        <span key={slot.days} className={styles.hoursLine}>
+                          <strong>{slot.days}:</strong> {slot.hours}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </li>
               ) : null}

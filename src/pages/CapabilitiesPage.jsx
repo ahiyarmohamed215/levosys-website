@@ -133,13 +133,18 @@ export function CapabilitiesPage() {
                   <article
                     className={`${styles.slotCard} ${
                       populated ? styles.slotPopulated : ''
-                    }`}
+                    } ${TONE_MAP[slot.accent] || styles.toneCerulean}`}
                   >
-                    <h3 className={styles.infoTitle}>{slot.category}</h3>
+                    <div className={styles.slotHeader}>
+                      <h3 className={styles.infoTitle}>{slot.category}</h3>
+                      {slot.description ? (
+                        <p className={styles.slotDesc}>{slot.description}</p>
+                      ) : null}
+                    </div>
                     {populated ? (
                       <div className={styles.tagWrap}>
                         {slot.items.map((tech) => (
-                          <Badge key={tech} tone="cerulean">
+                          <Badge key={tech} tone={slot.accent || 'cerulean'}>
                             {tech}
                           </Badge>
                         ))}

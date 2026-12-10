@@ -181,11 +181,16 @@ export const siteContent = {
         accent: 'amber',
       },
     ],
-    // TODO: Populate mission, vision, and values only after owner provides approved statements.
-    // Empty values are omitted automatically from the production About page.
-    mission: null,
-    vision: null,
-    values: [],
+    mission:
+      'To help businesses grow and operate smarter, faster, and better by replacing manual workarounds and rigid, outdated software with clear, practical, and adaptable digital solutions.',
+    vision:
+      'To be a trusted, long-term technology partner for growing businesses—where every website, operational system, and custom application evolves smoothly alongside the people who use it.',
+    values: [
+      'Business-first thinking — understand the real workflow before choosing the technology.',
+      'Practical simplicity — build clean, dependable tools that teams can operate comfortably every day.',
+      'Built to adapt — design modular, scalable systems that adjust cleanly as needs grow.',
+      'Direct, honest partnership — work straight with our three-person team, with clear scope and no empty promises.',
+    ],
   },
 
   contact: {
@@ -206,6 +211,11 @@ export const siteContent = {
     emailHref: 'mailto:levosys215@gmail.com',
 
     address: '47/10, Borala Road, Weligama, Sri Lanka',
+    businessHours: [
+      { days: 'Mon – Thu & Sat', hours: '9:00 AM – 11:00 PM' },
+      { days: 'Friday', hours: '9:00 AM – 11:00 AM & 2:00 PM – 11:00 PM' },
+      { days: 'Sunday', hours: 'Closed' },
+    ],
     socialLinks: [
       {
         id: 'tiktok',

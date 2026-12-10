@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react';
 import {
   Check,
   CheckCircle2,
+  Clock,
   Copy,
   ExternalLink,
   Mail,
@@ -645,6 +646,26 @@ export function ContactPage() {
                         )}
                       </button>
                     </div>
+                  </article>
+                </Reveal>
+              ) : null}
+
+              {contact.businessHours?.length > 0 ? (
+                <Reveal delay={230}>
+                  <article className={`${styles.contactCard} ${styles.toneAmber}`}>
+                    <span className={styles.infoIndex}>
+                      <Clock size={12} aria-hidden="true" className={styles.inlineMetaIcon} />{' '}
+                      Availability
+                    </span>
+                    <h3 className={styles.infoTitle}>Working Hours</h3>
+                    <dl className={styles.hoursList}>
+                      {contact.businessHours.map((slot) => (
+                        <div key={slot.days} className={styles.hoursRow}>
+                          <dt className={styles.hoursDays}>{slot.days}</dt>
+                          <dd className={styles.hoursTime}>{slot.hours}</dd>
+                        </div>
+                      ))}
+                    </dl>
                   </article>
                 </Reveal>
               ) : null}

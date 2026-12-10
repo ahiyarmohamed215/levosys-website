@@ -8,13 +8,11 @@
  */
 
 export const legalMeta = {
-  lastUpdated: '7 December 2026',
+  lastUpdated: '10 December 2026',
   isDraftNoticeVisible: true,
   draftNotice:
     'Plain-English policy aligned with the current static Levosys website. Formal entity registration details should be reviewed and confirmed by Levosys before relying on it as legal counsel.',
-  // TODO: Update once formal legal entity name / city are confirmed by Levosys.
   entityName: 'Levosys',
-  jurisdictionNote: 'applicable laws in Sri Lanka',
 };
 
 export const privacyPolicy = {
@@ -179,7 +177,7 @@ export const termsAndConditions = {
       number: '05',
       heading: 'Portfolio References & External Links',
       paragraphs: [
-        'This site includes factual references and, where supplied, links to external websites (such as autonest.lk, intenseclothing.lk, and booklocate.lk). External sites are managed and updated independently by their respective owners after delivery.',
+        'This site includes factual references and, where supplied, links to external websites (such as autonest.lk, intenseclothing.lk, booklocate.lk, and saltywavesweligama.com). External sites are managed and updated independently by their respective owners after delivery.',
         'Listing an external URL is for reference only and does not imply ongoing control, endorsement of later third-party changes, or an independent security audit.',
       ],
     },
@@ -200,12 +198,11 @@ export const termsAndConditions = {
       ],
     },
     {
-      id: 'governing-law-changes',
+      id: 'updates-and-contact',
       number: '08',
-      heading: 'Updates & Governing Law',
+      heading: 'Updates & Contact',
       paragraphs: [
         'We may update these Terms & Conditions periodically by posting a revised version with an updated date. Continued use of the site after changes are posted indicates acceptance of the updated terms.',
-        `These terms are intended to be interpreted in accordance with ${legalMeta.jurisdictionNote}, unless otherwise agreed in a separate written contract.`,
         'Questions about these terms may be directed to levosys215@gmail.com or +94 78 605 5054.',
       ],
     },
