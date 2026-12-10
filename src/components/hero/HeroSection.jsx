@@ -62,6 +62,10 @@ export function HeroSection() {
   const shouldRender3D =
     isDesktopHero && webgl.checked && webgl.supported && !prefersReducedMotion && !sceneFailed;
 
+  // On desktop with WebGL available, wait cleanly for the real 3D canvas instead of flashing the mobile SVG first.
+  const shouldRenderFallback =
+    !isDesktopHero || prefersReducedMotion || sceneFailed || (webgl.checked && !webgl.supported);
+
   return (
     <section className={styles.hero} data-theme="dark">
       <div className={styles.gridOverlay} aria-hidden="true" />
@@ -106,17 +110,16 @@ export function HeroSection() {
         </div>
 
         <div className={styles.visualCol}>
-          {/* Static crisp fallback always sits underneath until WebGL paints cleanly */}
-          <div
-            className={`${styles.fallbackLayer} ${
-              shouldRender3D && sceneReady ? styles.fallbackHidden : ''
-            }`}
-          >
-            <HeroFallback />
-          </div>
+          {shouldRenderFallback ? (
+            <div className={styles.fallbackLayer}>
+              <HeroFallback />
+            </div>
+          ) : null}
 
           {shouldRender3D ? (
-            <div className={styles.sceneLayer}>
+            <div
+              className={`${styles.sceneLayer} ${sceneReady ? styles.sceneReady : ''}`}
+            >
               <HeroErrorBoundary fallback={null} onError={handleFallback}>
                 <Suspense fallback={null}>
                   <HeroScene3D
